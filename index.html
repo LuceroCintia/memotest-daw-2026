@@ -5,39 +5,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memotest de Banderas</title>
     <link rel="stylesheet" href="css/normalizar.css">
+    <link rel="stylesheet" href="css/banderas.css">
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <main class="inicio">
-        <header class="presentacion">
-            <div class="banderas" aria-hidden="true">
-                <span class="bandera bandera-japon"></span>
-                <span class="bandera bandera-francia"></span>
-                <span class="bandera bandera-alemania"></span>
-            </div>
-            <h1>Memotest de Banderas</h1>
-            <p>Encontrá las parejas de banderas y poné a prueba tu memoria.</p>
-        </header>
+    <main>
+        <section id="inicio" class="inicio" aria-labelledby="titulo-inicio">
+            <header class="presentacion">
+                <div class="banderas" aria-hidden="true">
+                    <span class="bandera bandera-japon"></span>
+                    <span class="bandera bandera-francia"></span>
+                    <span class="bandera bandera-alemania"></span>
+                </div>
+                <h1 id="titulo-inicio">Memotest de Banderas</h1>
+                <p>Encontrá las parejas de banderas y poné a prueba tu memoria.</p>
+            </header>
 
-        <form id="formulario-inicio" class="formulario" aria-labelledby="titulo-formulario" novalidate>
-            <h2 id="titulo-formulario">Preparar partida</h2>
-            <label for="nombre">Nombre del jugador</label>
-            <input id="nombre" name="nombre" type="text" required minlength="3" maxlength="24" autocomplete="name" aria-describedby="error-nombre">
-            <p id="error-nombre" class="error" aria-live="polite"></p>
+            <form id="formulario-inicio" class="formulario" aria-labelledby="titulo-formulario" novalidate>
+                <h2 id="titulo-formulario">Preparar partida</h2>
+                <label for="nombre">Nombre del jugador</label>
+                <input id="nombre" name="nombre" type="text" required minlength="3" maxlength="24" autocomplete="name" aria-describedby="error-nombre">
+                <p id="error-nombre" class="error" aria-live="polite"></p>
 
-            <label for="nivel">Dificultad</label>
-            <select id="nivel" name="nivel" required aria-describedby="error-nivel">
-                <option value="">Elegí un nivel</option>
-                <option value="facil">Fácil · 4 × 4</option>
-                <option value="medio">Medio · 4 × 5</option>
-                <option value="dificil">Difícil · 6 × 6</option>
-            </select>
-            <p id="error-nivel" class="error" aria-live="polite"></p>
+                <label for="nivel">Dificultad</label>
+                <select id="nivel" name="nivel" required aria-describedby="error-nivel">
+                    <option value="">Elegí un nivel</option>
+                    <option value="facil">Fácil · 4 × 4</option>
+                    <option value="medio">Medio · 4 × 5</option>
+                    <option value="dificil">Difícil · 6 × 6</option>
+                </select>
+                <p id="error-nivel" class="error" aria-live="polite"></p>
 
-            <button type="submit">Validar datos</button>
-            <p id="estado-inicio" role="status"></p>
-        </form>
+                <button type="submit">Comenzar partida</button>
+                <p id="estado-inicio" role="status"></p>
+            </form>
+        </section>
+
+        <section id="partida" class="partida" aria-labelledby="titulo-partida" hidden>
+            <header class="cabecera-partida">
+                <div>
+                    <h2 id="titulo-partida" tabindex="-1">Tablero de banderas</h2>
+                    <p id="datos-partida"></p>
+                </div>
+                <button id="volver-inicio" class="boton-secundario" type="button">Volver al inicio</button>
+            </header>
+            <p>Tocá una carta para ver su bandera.</p>
+            <ul id="tablero" class="tablero" aria-label="Cartas del tablero"></ul>
+        </section>
     </main>
+    <script src="js/mazo.js"></script>
+    <script src="js/tablero.js"></script>
     <script src="js/inicio.js"></script>
 </body>
 </html>
