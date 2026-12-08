@@ -49,11 +49,17 @@
                 </div>
                 <button id="volver-inicio" class="boton-secundario" type="button">Volver al inicio</button>
             </header>
-            <p>Tocá una carta para ver su bandera.</p>
+            <dl class="estadisticas" aria-label="Estadísticas de la partida">
+                <div><dt>Intentos</dt><dd id="intentos">0</dd></div>
+                <div><dt>Errores</dt><dd id="errores">0</dd></div>
+                <div><dt>Parejas encontradas</dt><dd id="parejas">0</dd></div>
+            </dl>
+            <p id="estado-turno" role="status">Elegí la primera carta.</p>
             <ul id="tablero" class="tablero" aria-label="Cartas del tablero"></ul>
         </section>
     </main>
     <script src="js/mazo.js"></script>
+    <script src="js/partida.js"></script>
     <script src="js/tablero.js"></script>
     <script src="js/inicio.js"></script>
 </body>

@@ -12,7 +12,9 @@ Abrí `index.html` en un navegador. Ingresá un nombre de al menos tres caracter
 | Medio | 4 × 5 | 20 | 10 |
 | Difícil | 6 × 6 | 36 | 18 |
 
-Cada partida crea dos cartas por país y las ordena con la mezcla Fisher–Yates. Las cartas arrancan boca abajo. En este avance, cada carta se puede destapar y volver a tapar individualmente. Usá **Volver al inicio** para elegir otro nivel o generar un mazo nuevo con los mismos datos. La comparación de parejas se incorporará en la siguiente etapa.
+Cada partida crea dos cartas por país y las ordena con la mezcla Fisher–Yates. Las cartas arrancan boca abajo. Elegí dos cartas para completar un intento. Si las banderas coinciden, quedan descubiertas y se suma una pareja. Si son distintas, se suma un error y las dos cartas se ocultan en 850 ms. Durante esa pausa, el tablero espera antes de aceptar otra selección. Una carta seleccionada o emparejada queda fuera de las selecciones válidas.
+
+Los contadores muestran intentos, errores y parejas encontradas. Usá **Volver al inicio** para regresar al formulario.
 
 ## Tecnologías
 

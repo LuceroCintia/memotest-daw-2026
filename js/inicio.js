@@ -47,6 +47,7 @@
     }
 
     function volverAlFormulario() {
+        TableroBanderas.cerrar();
         partida.hidden = true;
         inicio.hidden = false;
         nombre.focus();
