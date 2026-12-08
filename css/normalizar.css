@@ -11,8 +11,8 @@ p {
     margin: 0;
 }
 
-button,
 input,
-select {
+select,
+button {
     font: inherit;
 }

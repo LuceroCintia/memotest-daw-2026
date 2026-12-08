@@ -2,14 +2,15 @@
 
 (function () {
     var formulario = document.getElementById('formulario-inicio');
-    var campoNombre = document.getElementById('nombre');
-    var campoNivel = document.getElementById('nivel');
+    var nombre = document.getElementById('nombre');
+    var nivel = document.getElementById('nivel');
     var errorNombre = document.getElementById('error-nombre');
     var errorNivel = document.getElementById('error-nivel');
-    var estadoInicio = document.getElementById('estado-inicio');
+    var estado = document.getElementById('estado-inicio');
 
     function mostrarError(campo, salida, mensaje) {
         salida.textContent = mensaje;
+
         if (mensaje) {
             campo.setAttribute('aria-invalid', 'true');
         } else {
@@ -17,25 +18,25 @@
         }
     }
 
-    function validarInicio(evento) {
-        var nombre = campoNombre.value.trim();
-        var nivel = campoNivel.value;
-        var nombreValido = nombre.length >= 3;
-        var nivelValido = nivel === 'facil' || nivel === 'medio' || nivel === 'dificil';
+    function validarFormulario(evento) {
+        var nombreJugador = nombre.value.trim();
+        var dificultad = nivel.value;
+        var nombreValido = nombreJugador.length >= 3 && nombreJugador.length <= 24;
+        var nivelValido = dificultad === 'facil' || dificultad === 'medio' || dificultad === 'dificil';
 
         evento.preventDefault();
-        estadoInicio.textContent = '';
-        mostrarError(campoNombre, errorNombre, nombreValido ? '' : 'Ingresá un nombre de al menos 3 caracteres.');
-        mostrarError(campoNivel, errorNivel, nivelValido ? '' : 'Elegí un nivel de dificultad.');
+        estado.textContent = '';
+        mostrarError(nombre, errorNombre, nombreValido ? '' : 'Ingresá entre 3 y 24 caracteres.');
+        mostrarError(nivel, errorNivel, nivelValido ? '' : 'Elegí una dificultad.');
 
         if (!nombreValido) {
-            campoNombre.focus();
+            nombre.focus();
         } else if (!nivelValido) {
-            campoNivel.focus();
+            nivel.focus();
         } else {
-            estadoInicio.textContent = 'Datos válidos, ' + nombre + '.';
+            estado.textContent = 'Datos de partida validados.';
         }
     }
 
-    formulario.addEventListener('submit', validarInicio);
+    formulario.addEventListener('submit', validarFormulario);
 }());

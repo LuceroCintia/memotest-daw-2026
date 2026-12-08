@@ -3,25 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fauna Memotest</title>
-    <link rel="icon" href="recursos/favicon.svg" type="image/svg+xml">
+    <title>Memotest de Banderas</title>
     <link rel="stylesheet" href="css/normalizar.css">
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <header class="encabezado">
-        <p>Fauna Memotest</p>
-    </header>
     <main class="inicio">
-        <section aria-labelledby="titulo-inicio">
-            <h1 id="titulo-inicio">Descubrí las parejas del mundo animal</h1>
-            <p>Ingresá tu nombre y elegí una dificultad para preparar la partida.</p>
-        </section>
-        <form id="formulario-inicio" class="formulario" novalidate>
-            <h2>Preparar partida</h2>
+        <header class="presentacion">
+            <div class="banderas" aria-hidden="true">
+                <span class="bandera bandera-japon"></span>
+                <span class="bandera bandera-francia"></span>
+                <span class="bandera bandera-alemania"></span>
+            </div>
+            <h1>Memotest de Banderas</h1>
+            <p>Encontrá las parejas de banderas y poné a prueba tu memoria.</p>
+        </header>
+
+        <form id="formulario-inicio" class="formulario" aria-labelledby="titulo-formulario" novalidate>
+            <h2 id="titulo-formulario">Preparar partida</h2>
             <label for="nombre">Nombre del jugador</label>
-            <input id="nombre" name="nombre" type="text" minlength="3" maxlength="24" autocomplete="name" required aria-describedby="error-nombre">
+            <input id="nombre" name="nombre" type="text" required minlength="3" maxlength="24" autocomplete="name" aria-describedby="error-nombre">
             <p id="error-nombre" class="error" aria-live="polite"></p>
+
             <label for="nivel">Dificultad</label>
             <select id="nivel" name="nivel" required aria-describedby="error-nivel">
                 <option value="">Elegí un nivel</option>
@@ -30,6 +33,7 @@
                 <option value="dificil">Difícil · 6 × 6</option>
             </select>
             <p id="error-nivel" class="error" aria-live="polite"></p>
+
             <button type="submit">Validar datos</button>
             <p id="estado-inicio" role="status"></p>
         </form>

@@ -1,9 +1,13 @@
-# Fauna Memotest
+# Memotest de Banderas
 
-Proyecto final de Desarrollo y Arquitecturas Web. El juego de memoria tiene temática de animales.
+Proyecto final de Desarrollo y Arquitecturas Web. El juego propone encontrar pares de banderas de países.
 
 ## Primer avance
 
-La pantalla inicial permite ingresar el nombre y elegir entre tres dificultades. JavaScript comprueba que el nombre tenga al menos tres caracteres después de quitar los espacios de los extremos y que se haya elegido un nivel válido. El formulario muestra los errores junto a cada campo.
+Abrí `index.html` en un navegador. Ingresá un nombre de al menos tres caracteres y elegí una dificultad. En esta etapa el formulario comprueba los datos y muestra el resultado de la validación.
 
-Abrí `index.html` en un navegador para probar esta etapa. El tablero se incorporará en el siguiente avance.
+El próximo avance incorporará el tablero dinámico con 16, 20 o 36 cartas, según el nivel elegido.
+
+## Tecnologías
+
+HTML5 semántico, CSS3 con Flexbox y JavaScript ES5 en modo estricto.
