@@ -24,7 +24,7 @@
             <form id="formulario-inicio" class="formulario" aria-labelledby="titulo-formulario" novalidate>
                 <h2 id="titulo-formulario">Preparar partida</h2>
                 <label for="nombre">Nombre del jugador</label>
-                <input id="nombre" name="nombre" type="text" required minlength="3" maxlength="24" autocomplete="name" aria-describedby="error-nombre">
+                <input id="nombre" name="nombre" type="text" required minlength="3" autocomplete="name" aria-describedby="error-nombre">
                 <p id="error-nombre" class="error" aria-live="polite"></p>
 
                 <label for="nivel">Dificultad</label>
@@ -36,31 +36,11 @@
                 </select>
                 <p id="error-nivel" class="error" aria-live="polite"></p>
 
-                <button type="submit">Comenzar partida</button>
+                <button type="submit">Validar datos</button>
                 <p id="estado-inicio" role="status"></p>
             </form>
         </section>
-
-        <section id="partida" class="partida" aria-labelledby="titulo-partida" hidden>
-            <header class="cabecera-partida">
-                <div>
-                    <h2 id="titulo-partida" tabindex="-1">Tablero de banderas</h2>
-                    <p id="datos-partida"></p>
-                </div>
-                <button id="volver-inicio" class="boton-secundario" type="button">Volver al inicio</button>
-            </header>
-            <dl class="estadisticas" aria-label="Estadísticas de la partida">
-                <div><dt>Intentos</dt><dd id="intentos">0</dd></div>
-                <div><dt>Errores</dt><dd id="errores">0</dd></div>
-                <div><dt>Parejas encontradas</dt><dd id="parejas">0</dd></div>
-            </dl>
-            <p id="estado-turno" role="status">Elegí la primera carta.</p>
-            <ul id="tablero" class="tablero" aria-label="Cartas del tablero"></ul>
-        </section>
     </main>
-    <script src="js/mazo.js"></script>
-    <script src="js/partida.js"></script>
-    <script src="js/tablero.js"></script>
     <script src="js/inicio.js"></script>
 </body>
 </html>

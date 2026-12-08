@@ -2,9 +2,9 @@
 
 Proyecto final de Desarrollo y Arquitecturas Web. El juego propone encontrar pares de banderas de países.
 
-## Inicio y tablero
+## Primera etapa · Inicio
 
-Abrí `index.html` en un navegador. Ingresá un nombre de al menos tres caracteres, elegí una dificultad y presioná **Comenzar partida**.
+Abrí `index.html` en un navegador. Ingresá un nombre de al menos tres caracteres, elegí una dificultad y presioná **Validar datos**. Si falta algún dato, el formulario muestra un mensaje junto al campo correspondiente. Con datos válidos aparece una confirmación en la misma pantalla.
 
 | Dificultad | Filas × columnas | Cartas | Parejas |
 | --- | --- | ---: | ---: |
@@ -12,9 +12,7 @@ Abrí `index.html` en un navegador. Ingresá un nombre de al menos tres caracter
 | Medio | 4 × 5 | 20 | 10 |
 | Difícil | 6 × 6 | 36 | 18 |
 
-Cada partida crea dos cartas por país y las ordena con la mezcla Fisher–Yates. Las cartas arrancan boca abajo. Elegí dos cartas para completar un intento. Si las banderas coinciden, quedan descubiertas y se suma una pareja. Si son distintas, se suma un error y las dos cartas se ocultan en 850 ms. Durante esa pausa, el tablero espera antes de aceptar otra selección. Una carta seleccionada o emparejada queda fuera de las selecciones válidas.
-
-Los contadores muestran intentos, errores y parejas encontradas. Usá **Volver al inicio** para regresar al formulario.
+El tablero se incorporará en la siguiente etapa.
 
 ## Tecnologías
 
