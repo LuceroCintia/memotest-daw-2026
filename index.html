@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fauna Memotest</title>
+    <link rel="icon" href="recursos/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/normalizar.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="encabezado">
+        <p>Fauna Memotest</p>
+    </header>
+    <main class="inicio">
+        <section aria-labelledby="titulo-inicio">
+            <h1 id="titulo-inicio">Descubrí las parejas del mundo animal</h1>
+            <p>Ingresá tu nombre y elegí una dificultad para preparar la partida.</p>
+        </section>
+        <form id="formulario-inicio" class="formulario" novalidate>
+            <h2>Preparar partida</h2>
+            <label for="nombre">Nombre del jugador</label>
+            <input id="nombre" name="nombre" type="text" minlength="3" maxlength="24" autocomplete="name" required aria-describedby="error-nombre">
+            <p id="error-nombre" class="error" aria-live="polite"></p>
+            <label for="nivel">Dificultad</label>
+            <select id="nivel" name="nivel" required aria-describedby="error-nivel">
+                <option value="">Elegí un nivel</option>
+                <option value="facil">Fácil · 4 × 4</option>
+                <option value="medio">Medio · 4 × 5</option>
+                <option value="dificil">Difícil · 6 × 6</option>
+            </select>
+            <p id="error-nivel" class="error" aria-live="polite"></p>
+            <button type="submit">Validar datos</button>
+            <p id="estado-inicio" role="status"></p>
+        </form>
+    </main>
+    <script src="js/inicio.js"></script>
+</body>
+</html>
