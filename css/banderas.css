@@ -17,3 +17,69 @@
 .bandera-alemania {
     background: linear-gradient(#000000 33.33%, #dd0000 33.33% 66.67%, #ffce00 66.67%);
 }
+
+.bandera-italia {
+    background: linear-gradient(to right, #009246 33.33%, #ffffff 33.33% 66.67%, #ce2b37 66.67%);
+}
+
+.bandera-irlanda {
+    background: linear-gradient(to right, #169b62 33.33%, #ffffff 33.33% 66.67%, #ff883e 66.67%);
+}
+
+.bandera-belgica {
+    background: linear-gradient(to right, #000000 33.33%, #fdda24 33.33% 66.67%, #ef3340 66.67%);
+}
+
+.bandera-paises-bajos {
+    background: linear-gradient(#ae1c28 33.33%, #ffffff 33.33% 66.67%, #21468b 66.67%);
+}
+
+.bandera-austria {
+    background: linear-gradient(#ed2939 33.33%, #ffffff 33.33% 66.67%, #ed2939 66.67%);
+}
+
+.bandera-polonia {
+    background: linear-gradient(#ffffff 50%, #dc143c 50%);
+}
+
+.bandera-ucrania {
+    background: linear-gradient(#0057b7 50%, #ffd700 50%);
+}
+
+.bandera-suecia {
+    background: linear-gradient(to right, transparent 31%, #fecc00 31% 44%, transparent 44%),
+        linear-gradient(#006aa7 40%, #fecc00 40% 60%, #006aa7 60%);
+}
+
+.bandera-dinamarca {
+    background: linear-gradient(to right, transparent 32%, #ffffff 32% 41%, transparent 41%),
+        linear-gradient(#c60c30 43%, #ffffff 43% 57%, #c60c30 57%);
+}
+
+.bandera-noruega {
+    background: linear-gradient(to right, transparent 32%, #00205b 32% 41%, transparent 41%),
+        linear-gradient(transparent 44%, #00205b 44% 56%, transparent 56%),
+        linear-gradient(to right, transparent 27%, #ffffff 27% 46%, transparent 46%),
+        linear-gradient(#ba0c2f 37%, #ffffff 37% 63%, #ba0c2f 63%);
+}
+
+.bandera-finlandia {
+    background: linear-gradient(to right, transparent 28%, #002f6c 28% 44%, transparent 44%),
+        linear-gradient(#ffffff 36%, #002f6c 36% 64%, #ffffff 64%);
+}
+
+.bandera-rumania {
+    background: linear-gradient(to right, #002b7f 33.33%, #fcd116 33.33% 66.67%, #ce1126 66.67%);
+}
+
+.bandera-hungria {
+    background: linear-gradient(#ce2939 33.33%, #ffffff 33.33% 66.67%, #477050 66.67%);
+}
+
+.bandera-bulgaria {
+    background: linear-gradient(#ffffff 33.33%, #00966e 33.33% 66.67%, #d62612 66.67%);
+}
+
+.bandera-estonia {
+    background: linear-gradient(#0072ce 33.33%, #000000 33.33% 66.67%, #ffffff 66.67%);
+}

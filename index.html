@@ -36,11 +36,25 @@
                 </select>
                 <p id="error-nivel" class="error" aria-live="polite"></p>
 
-                <button type="submit">Validar datos</button>
+                <button type="submit">Comenzar partida</button>
                 <p id="estado-inicio" role="status"></p>
             </form>
         </section>
+
+        <section id="partida" class="partida" aria-labelledby="titulo-partida" hidden>
+            <header class="cabecera-partida">
+                <div>
+                    <h2 id="titulo-partida" tabindex="-1">Tablero de banderas</h2>
+                    <p id="datos-partida"></p>
+                </div>
+                <button id="volver-inicio" class="boton-secundario" type="button">Volver al inicio</button>
+            </header>
+            <p>Tocá una carta para ver su bandera y el nombre del país.</p>
+            <ul id="tablero" class="tablero" aria-label="Cartas del tablero"></ul>
+        </section>
     </main>
+    <script src="js/mazo.js"></script>
+    <script src="js/tablero.js"></script>
     <script src="js/inicio.js"></script>
 </body>
 </html>

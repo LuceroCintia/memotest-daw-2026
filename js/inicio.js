@@ -7,6 +7,10 @@
     var errorNombre = document.getElementById('error-nombre');
     var errorNivel = document.getElementById('error-nivel');
     var estado = document.getElementById('estado-inicio');
+    var inicio = document.getElementById('inicio');
+    var partida = document.getElementById('partida');
+    var tituloPartida = document.getElementById('titulo-partida');
+    var volverInicio = document.getElementById('volver-inicio');
 
     function mostrarError(campo, salida, mensaje) {
         salida.textContent = mensaje;
@@ -20,29 +24,33 @@
 
     function validarFormulario(evento) {
         var nombreJugador = nombre.value.trim();
-        var dificultad = nivel.value;
+        var dificultad = MazoBanderas.obtenerNivel(nivel.value);
         var nombreValido = nombreJugador.length >= 3;
-        var nivelValido = dificultad === 'facil' || dificultad === 'medio' || dificultad === 'dificil';
 
         evento.preventDefault();
         estado.textContent = '';
         mostrarError(nombre, errorNombre, nombreValido ? '' : 'Ingresá un nombre de al menos 3 caracteres.');
-        mostrarError(nivel, errorNivel, nivelValido ? '' : 'Elegí una dificultad.');
+        mostrarError(nivel, errorNivel, dificultad ? '' : 'Elegí una dificultad.');
 
         if (!nombreValido) {
             nombre.focus();
-        } else if (!nivelValido) {
+        } else if (!dificultad) {
             nivel.focus();
+        } else if (!TableroBanderas.mostrar(nombreJugador, dificultad)) {
+            estado.textContent = 'No hay suficientes banderas para este nivel.';
         } else {
-            estado.textContent = 'Datos de partida validados.';
+            inicio.hidden = true;
+            partida.hidden = false;
+            tituloPartida.focus();
         }
     }
 
-    function limpiarConfirmacion() {
-        estado.textContent = '';
+    function volverAlFormulario() {
+        partida.hidden = true;
+        inicio.hidden = false;
+        nombre.focus();
     }
 
     formulario.addEventListener('submit', validarFormulario);
-    nombre.addEventListener('input', limpiarConfirmacion);
-    nivel.addEventListener('change', limpiarConfirmacion);
+    volverInicio.addEventListener('click', volverAlFormulario);
 }());
