@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Memotest de Banderas</title>
+    <link rel="stylesheet" href="css/normalizar.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header>
+        <nav class="navegacion" aria-label="Navegación principal">
+            <a href="index.html">Memotest de Banderas</a>
+            <a href="contacto.html" aria-current="page">Contacto</a>
+        </nav>
+    </header>
+    <main class="inicio">
+        <div class="presentacion">
+            <h1>Contacto</h1>
+            <p>Dejanos una consulta o un comentario sobre el juego. Podés revisar el borrador en tu aplicación de correo antes de enviarlo.</p>
+        </div>
+
+        <form id="formulario-contacto" class="formulario" aria-label="Formulario de contacto" method="post" novalidate>
+            <label for="nombre-contacto">Nombre</label>
+            <input id="nombre-contacto" name="nombre" type="text" required autocomplete="name" aria-describedby="error-nombre-contacto">
+            <p id="error-nombre-contacto" class="error" aria-live="polite"></p>
+
+            <label for="correo-contacto">Correo electrónico</label>
+            <input id="correo-contacto" name="correo" type="email" required autocomplete="email" aria-describedby="error-correo-contacto">
+            <p id="error-correo-contacto" class="error" aria-live="polite"></p>
+
+            <label for="mensaje-contacto">Mensaje</label>
+            <textarea id="mensaje-contacto" name="mensaje" rows="5" required minlength="6" aria-describedby="error-mensaje-contacto"></textarea>
+            <p id="error-mensaje-contacto" class="error" aria-live="polite"></p>
+
+            <button type="submit">Abrir borrador de correo</button>
+            <p id="estado-contacto" role="status"></p>
+        </form>
+    </main>
+    <script src="js/contacto.js"></script>
+</body>
+</html>

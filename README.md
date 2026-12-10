@@ -32,6 +32,12 @@ La penalización por error es de 10 puntos en Fácil, 20 en Medio y 30 en Difíc
 
 Al terminar se bloquean las selecciones y se muestra el resultado con el nombre del jugador, el nivel, los intentos, los errores, el tiempo total y el puntaje final.
 
+## Contacto
+
+Abrí **Contacto** desde la navegación. El formulario verifica que el nombre sea alfanumérico (admite espacios y tildes), que el correo tenga un formato válido y que el mensaje supere los cinco caracteres después de recortar los espacios exteriores. Los errores aparecen junto a cada campo.
+
+Para habilitar el borrador, completá la variable `destinatarioContacto` en `js/contacto.js` con el correo del proyecto. Con datos válidos y un destinatario configurado, **Abrir borrador de correo** usa `mailto:` para preparar el destinatario, el asunto y el contenido en el cliente de correo del usuario. El usuario revisa y envía el mensaje desde ese cliente.
+
 ## Tecnologías
 
 HTML5 semántico, CSS3 con Flexbox y JavaScript ES5 en modo estricto.
