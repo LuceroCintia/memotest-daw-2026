@@ -53,8 +53,21 @@
                 <div><dt>Intentos</dt><dd id="intentos">0</dd></div>
                 <div><dt>Errores</dt><dd id="errores">0</dd></div>
                 <div><dt>Parejas encontradas</dt><dd id="parejas">0</dd></div>
+                <div><dt>Tiempo</dt><dd id="tiempo">00:00</dd></div>
+                <div><dt>Puntaje</dt><dd id="puntaje">0</dd></div>
             </dl>
             <p id="estado-turno" role="status">Elegí la primera carta.</p>
+            <section id="resultado-final" class="resultado" aria-labelledby="titulo-resultado" hidden>
+                <h3 id="titulo-resultado" tabindex="-1">¡Encontraste todas las parejas!</h3>
+                <dl class="estadisticas">
+                    <div><dt>Nombre</dt><dd id="resultado-jugador"></dd></div>
+                    <div><dt>Nivel</dt><dd id="resultado-nivel"></dd></div>
+                    <div><dt>Intentos</dt><dd id="resultado-intentos"></dd></div>
+                    <div><dt>Errores</dt><dd id="resultado-errores"></dd></div>
+                    <div><dt>Tiempo total</dt><dd id="resultado-tiempo"></dd></div>
+                    <div><dt>Puntaje final</dt><dd id="resultado-puntaje"></dd></div>
+                </dl>
+            </section>
             <ul id="tablero" class="tablero" aria-label="Cartas del tablero"></ul>
         </section>
     </main>

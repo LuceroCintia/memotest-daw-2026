@@ -120,6 +120,22 @@ h1 {
     font-weight: 700;
 }
 
+.resultado {
+    margin: 1rem 0;
+    padding: 0.75rem;
+    border: 1px solid #287050;
+    border-radius: 0.5rem;
+    background: #e3f4e9;
+}
+
+.resultado h3 {
+    margin: 0 0 0.5rem;
+}
+
+.resultado .estadisticas {
+    margin-bottom: 0;
+}
+
 .boton-secundario {
     min-height: 2.75rem;
     padding: 0.5rem 0.75rem;

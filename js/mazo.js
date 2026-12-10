@@ -2,9 +2,9 @@
 
 var MazoBanderas = (function () {
     var niveles = {
-        facil: { nombre: 'Fácil', filas: 4, columnas: 4 },
-        medio: { nombre: 'Medio', filas: 4, columnas: 5 },
-        dificil: { nombre: 'Difícil', filas: 6, columnas: 6 }
+        facil: { nombre: 'Fácil', filas: 4, columnas: 4, penalizacion: 10 },
+        medio: { nombre: 'Medio', filas: 4, columnas: 5, penalizacion: 20 },
+        dificil: { nombre: 'Difícil', filas: 6, columnas: 6, penalizacion: 30 }
     };
     var paises = [
         { codigo: 'japon', nombre: 'Japón' },

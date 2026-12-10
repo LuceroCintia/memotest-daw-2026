@@ -16,6 +16,16 @@ Cada partida crea dos cartas por país y las ordena con la mezcla Fisher–Yates
 
 Los contadores muestran intentos, errores y parejas encontradas. Usá **Volver al inicio** para regresar al formulario.
 
+## Tiempo y puntaje
+
+El tiempo empieza al destapar la primera carta y se detiene al encontrar la última pareja. Se cuenta un punto de penalización por cada segundo completo. El puntaje, visible durante toda la partida, se calcula así.
+
+`puntaje = máximo(0, 100 × parejas − penalización por error × errores − segundos + bonificación)`
+
+La penalización por error es de 10 puntos en Fácil, 20 en Medio y 30 en Difícil. La bonificación es de 300 puntos al completar todas las parejas y de 0 durante el juego. Por ejemplo, completar Fácil con 2 errores en 45 segundos da `800 − 20 − 45 + 300 = 1035` puntos.
+
+Al terminar se bloquean las selecciones y se muestra el resultado con el nombre del jugador, el nivel, los intentos, los errores, el tiempo total y el puntaje final.
+
 ## Tecnologías
 
 HTML5 semántico, CSS3 con Flexbox y JavaScript ES5 en modo estricto.
