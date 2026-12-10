@@ -100,6 +100,12 @@ h1 {
     margin-bottom: 1rem;
 }
 
+.acciones-partida {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
 .estadisticas {
     display: flex;
     flex-wrap: wrap;
@@ -133,7 +139,7 @@ h1 {
 }
 
 .resultado .estadisticas {
-    margin-bottom: 0;
+    margin-bottom: 0.75rem;
 }
 
 .boton-secundario {

@@ -9,6 +9,9 @@ var TableroBanderas = (function () {
     var puntaje = document.getElementById('puntaje');
     var tiempo = document.getElementById('tiempo');
     var estadoTurno = document.getElementById('estado-turno');
+    var tituloPartida = document.getElementById('titulo-partida');
+    var botonReiniciar = document.getElementById('reiniciar-partida');
+    var botonJugarOtraVez = document.getElementById('jugar-otra-vez');
     var resultadoFinal = document.getElementById('resultado-final');
     var tituloResultado = document.getElementById('titulo-resultado');
     var resumen = {
@@ -60,6 +63,7 @@ var TableroBanderas = (function () {
         resumen.tiempo.textContent = tiempo.textContent;
         resumen.puntaje.textContent = puntaje.textContent;
         estadoTurno.textContent = 'Encontraste todas las parejas.';
+        botonReiniciar.hidden = true;
         resultadoFinal.hidden = false;
         tituloResultado.focus();
     }
@@ -161,6 +165,9 @@ var TableroBanderas = (function () {
     }
 
     function cerrar() {
+        var campos = Object.keys(resumen);
+        var indice;
+
         detenerReloj();
         if (espera !== null) {
             window.clearTimeout(espera);
@@ -171,6 +178,9 @@ var TableroBanderas = (function () {
         vistas = [];
         tablero.textContent = '';
         resultadoFinal.hidden = true;
+        for (indice = 0; indice < campos.length; indice += 1) {
+            resumen[campos[indice]].textContent = '';
+        }
     }
 
     function mostrar(jugador, nivel) {
@@ -192,11 +202,21 @@ var TableroBanderas = (function () {
         tablero.className = 'tablero columnas-' + nivel.columnas;
         tablero.appendChild(fragmento);
         datosPartida.textContent = jugador + ' · ' + nivel.nombre + ' · ' + cartas.length + ' cartas';
+        botonReiniciar.hidden = false;
         estadoTurno.textContent = 'Elegí la primera carta.';
         actualizarContadores();
         actualizarTiempoYPuntaje();
         return true;
     }
+
+    function reiniciar() {
+        if (partida && mostrar(partida.jugador, partida.nivel)) {
+            tituloPartida.focus();
+        }
+    }
+
+    botonReiniciar.addEventListener('click', reiniciar);
+    botonJugarOtraVez.addEventListener('click', reiniciar);
 
     return { mostrar: mostrar, cerrar: cerrar };
 }());

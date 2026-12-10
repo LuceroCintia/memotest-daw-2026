@@ -47,7 +47,10 @@
                     <h2 id="titulo-partida" tabindex="-1">Tablero de banderas</h2>
                     <p id="datos-partida"></p>
                 </div>
-                <button id="volver-inicio" class="boton-secundario" type="button">Volver al inicio</button>
+                <div class="acciones-partida">
+                    <button id="reiniciar-partida" class="boton-secundario" type="button">Reiniciar partida</button>
+                    <button id="volver-inicio" class="boton-secundario" type="button">Volver al inicio</button>
+                </div>
             </header>
             <dl class="estadisticas" aria-label="Estadísticas de la partida">
                 <div><dt>Intentos</dt><dd id="intentos">0</dd></div>
@@ -67,6 +70,7 @@
                     <div><dt>Tiempo total</dt><dd id="resultado-tiempo"></dd></div>
                     <div><dt>Puntaje final</dt><dd id="resultado-puntaje"></dd></div>
                 </dl>
+                <button id="jugar-otra-vez" class="boton-secundario" type="button">Jugar otra vez</button>
             </section>
             <ul id="tablero" class="tablero" aria-label="Cartas del tablero"></ul>
         </section>

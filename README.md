@@ -14,7 +14,13 @@ Abrí `index.html` en un navegador. Ingresá un nombre de al menos tres caracter
 
 Cada partida crea dos cartas por país y las ordena con la mezcla Fisher–Yates. Las cartas arrancan boca abajo. Elegí dos cartas para completar un intento. Si las banderas coinciden, quedan descubiertas y se suma una pareja. Si son distintas, se suma un error y las dos cartas se ocultan en 850 ms. Durante esa pausa, el tablero espera antes de aceptar otra selección. Una carta seleccionada o emparejada queda fuera de las selecciones válidas.
 
-Los contadores muestran intentos, errores y parejas encontradas. Usá **Volver al inicio** para regresar al formulario.
+Los contadores muestran intentos, errores y parejas encontradas.
+
+## Reiniciar o cambiar los datos
+
+Usá **Reiniciar partida** durante el juego o **Jugar otra vez** desde el resultado final para conservar el nombre y el nivel. Las cartas se vuelven a mezclar y aparecen boca abajo. Los contadores, el puntaje y el reloj vuelven a cero. El reloj empieza de nuevo al destapar la primera carta.
+
+Usá **Volver al inicio** para editar el nombre, la dificultad o ambos. Las dos opciones funcionan en la misma página y cancelan cualquier espera que haya quedado pendiente.
 
 ## Tiempo y puntaje
 
