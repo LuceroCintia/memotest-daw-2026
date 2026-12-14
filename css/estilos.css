@@ -28,6 +28,18 @@ h1 {
     font-weight: 600;
 }
 
+.navegacion .marca {
+    color: #152649;
+    font-weight: 700;
+}
+
+.enlaces-navegacion {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem 1rem;
+}
+
 .navegacion [aria-current="page"] {
     color: #152649;
 }
@@ -251,6 +263,15 @@ h1 {
 }
 
 @media (max-width: 44rem) {
+    .navegacion {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .enlaces-navegacion {
+        justify-content: flex-start;
+    }
+
     .inicio {
         align-items: stretch;
         flex-direction: column;
@@ -261,5 +282,18 @@ h1 {
     .presentacion,
     .formulario {
         flex-basis: auto;
+    }
+
+    .columnas-6 .carta {
+        min-height: 5rem;
+    }
+
+    .columnas-6 .cara-carta {
+        font-size: 0.75rem;
+        line-height: 1.15;
+    }
+
+    .columnas-6 .cara-carta .bandera {
+        max-width: 88%;
     }
 }

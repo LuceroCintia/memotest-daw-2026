@@ -2,6 +2,27 @@
 
 Proyecto final de Desarrollo y Arquitecturas Web. El juego propone encontrar pares de banderas de países.
 
+## Enlaces del proyecto
+
+- [Repositorio en GitHub](https://github.com/LuceroCintia/memotest-daw-2026)
+- [Dirección prevista para GitHub Pages](https://lucerocintia.github.io/memotest-daw-2026/)
+
+La publicación en GitHub Pages todavía debe habilitarse desde la configuración del repositorio.
+
+## Funcionalidades implementadas
+
+- Elección del nombre del jugador y de la dificultad antes de comenzar.
+- Tableros dinámicos de 16, 20 o 36 cartas, según el nivel elegido.
+- Pares de banderas dibujadas con CSS y mezcla aleatoria al iniciar o reiniciar.
+- Control de turnos para impedir seleccionar más de dos cartas, repetir una carta o elegir una pareja ya encontrada.
+- Contadores de intentos, errores y parejas encontradas.
+- Puntaje con penalizaciones diferentes por nivel, descuento por tiempo y bonificación al completar el tablero.
+- Temporizador que comienza con la primera carta y se detiene al terminar la partida.
+- Resultado final con nombre, nivel, intentos, errores, tiempo y puntaje.
+- Reinicio sin recargar la página y posibilidad de conservar o cambiar los datos de la partida.
+- Formulario de contacto con validación y preparación de un borrador mediante `mailto:`.
+- Navegación responsive entre el juego, contacto, el repositorio y la dirección prevista de publicación.
+
 ## Inicio y tablero
 
 Abrí `index.html` en un navegador. Ingresá un nombre de al menos tres caracteres, elegí una dificultad y presioná **Comenzar partida**. Si hay un dato inválido, el formulario muestra un mensaje junto al campo correspondiente. Con datos válidos se abre el tablero.
