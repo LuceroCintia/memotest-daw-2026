@@ -94,6 +94,8 @@ var TableroBanderas = (function () {
             if (emparejada) {
                 vista.boton.className += ' carta-emparejada';
                 etiqueta += ', pareja encontrada';
+            } else if (!oculta) {
+                vista.boton.className += ' carta-seleccionada';
             }
 
             vista.boton.setAttribute('aria-label', etiqueta);
@@ -129,6 +131,8 @@ var TableroBanderas = (function () {
             estadoTurno.textContent = 'Pareja encontrada.';
         } else {
             estadoTurno.textContent = 'Las banderas no coinciden.';
+            vistas[resultado.indices[0]].boton.className += ' carta-incorrecta';
+            vistas[resultado.indices[1]].boton.className += ' carta-incorrecta';
             espera = window.setTimeout(ocultarCartasIncorrectas, 850);
         }
     }
