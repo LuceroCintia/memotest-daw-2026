@@ -54,6 +54,76 @@ h1 {
     padding: 2.5rem 1.25rem;
 }
 
+#inicio {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+#inicio::before {
+    position: fixed;
+    z-index: -2;
+    inset: 0;
+    background-color: #dff4f8;
+    background-image:
+        radial-gradient(circle at 8% 24%, rgba(239, 126, 112, 0.24) 0 2.75rem, transparent 2.85rem),
+        radial-gradient(circle at 88% 22%, rgba(255, 211, 92, 0.38) 0 3.5rem, transparent 3.6rem),
+        radial-gradient(circle at 78% 82%, rgba(255, 255, 255, 0.58) 0 5rem, transparent 5.1rem),
+        radial-gradient(circle at 22% 86%, rgba(239, 126, 112, 0.14) 0 4rem, transparent 4.1rem),
+        linear-gradient(135deg, #eaf9fb 0%, #d8f1f6 55%, #eef9fb 100%);
+    content: '';
+    pointer-events: none;
+}
+
+#inicio::after {
+    position: absolute;
+    z-index: -1;
+    right: -7rem;
+    bottom: 1rem;
+    width: 30rem;
+    height: 13rem;
+    border: 3px dashed rgba(25, 63, 145, 0.2);
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    content: '';
+    pointer-events: none;
+    transform: rotate(-12deg);
+}
+
+#inicio .presentacion,
+#inicio .formulario {
+    position: relative;
+    z-index: 1;
+}
+
+#inicio .presentacion::before,
+#inicio .presentacion::after {
+    position: absolute;
+    content: '\2605';
+    pointer-events: none;
+}
+
+#inicio .presentacion::before {
+    top: -4.5rem;
+    left: 2rem;
+    color: rgba(239, 126, 112, 0.72);
+    font-size: 1.8rem;
+    transform: rotate(-14deg);
+}
+
+#inicio .presentacion::after {
+    right: 2rem;
+    bottom: -4rem;
+    color: rgba(241, 185, 42, 0.72);
+    font-size: 1.4rem;
+    transform: rotate(18deg);
+}
+
+#inicio .formulario {
+    box-shadow: 0 1.25rem 3rem rgba(21, 38, 73, 0.14);
+}
+
 .presentacion {
     flex: 1 1 55%;
     min-width: 0;
@@ -277,6 +347,24 @@ h1 {
         flex-direction: column;
         gap: 2rem;
         min-height: auto;
+    }
+
+    #inicio::after {
+        right: -12rem;
+        bottom: 12rem;
+        width: 25rem;
+        height: 11rem;
+    }
+
+    #inicio .presentacion::before {
+        top: -1.5rem;
+        right: 1rem;
+        left: auto;
+    }
+
+    #inicio .presentacion::after {
+        right: 1rem;
+        bottom: -2rem;
     }
 
     .presentacion,
