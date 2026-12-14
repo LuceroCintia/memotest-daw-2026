@@ -9,6 +9,17 @@
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+    <header>
+        <nav class="navegacion" aria-label="Navegación principal">
+            <a class="marca" href="index.html">Memotest de Banderas</a>
+            <div class="enlaces-navegacion">
+                <a href="index.html" aria-current="page">Juego</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="https://github.com/LuceroCintia/memotest-daw-2026" target="_blank" rel="noopener noreferrer">Repositorio</a>
+                <a href="https://lucerocintia.github.io/memotest-daw-2026/">Publicación</a>
+            </div>
+        </nav>
+    </header>
     <main>
         <section id="inicio" class="inicio" aria-labelledby="titulo-inicio">
             <header class="presentacion">
@@ -18,13 +29,13 @@
                     <span class="bandera bandera-alemania"></span>
                 </div>
                 <h1 id="titulo-inicio">Memotest de Banderas</h1>
-                <p>Encontrá las parejas de banderas y poné a prueba tu memoria.</p>
+
             </header>
 
             <form id="formulario-inicio" class="formulario" aria-labelledby="titulo-formulario" novalidate>
-                <h2 id="titulo-formulario">Preparar partida</h2>
-                <label for="nombre">Nombre del jugador</label>
-                <input id="nombre" name="nombre" type="text" required minlength="3" maxlength="24" autocomplete="name" aria-describedby="error-nombre">
+                <h2 id="titulo-formulario">Inciar partida</h2>
+                <label for="nombre">Nombre </label>
+                <input id="nombre" name="nombre" type="text" required minlength="3" autocomplete="name" aria-describedby="error-nombre">
                 <p id="error-nombre" class="error" aria-live="polite"></p>
 
                 <label for="nivel">Dificultad</label>
@@ -36,7 +47,7 @@
                 </select>
                 <p id="error-nivel" class="error" aria-live="polite"></p>
 
-                <button type="submit">Comenzar partida</button>
+                <button type="submit">Comenzar </button>
                 <p id="estado-inicio" role="status"></p>
             </form>
         </section>
@@ -44,17 +55,34 @@
         <section id="partida" class="partida" aria-labelledby="titulo-partida" hidden>
             <header class="cabecera-partida">
                 <div>
-                    <h2 id="titulo-partida" tabindex="-1">Tablero de banderas</h2>
+                    <h2 id="titulo-partida" tabindex="-1">Memotest Banderas </h2>
                     <p id="datos-partida"></p>
                 </div>
-                <button id="volver-inicio" class="boton-secundario" type="button">Volver al inicio</button>
+                <div class="acciones-partida">
+                    <button id="reiniciar-partida" class="boton-secundario" type="button">Reiniciar partida</button>
+                    <button id="volver-inicio" class="boton-secundario" type="button">Volver al inicio</button>
+                </div>
             </header>
             <dl class="estadisticas" aria-label="Estadísticas de la partida">
                 <div><dt>Intentos</dt><dd id="intentos">0</dd></div>
                 <div><dt>Errores</dt><dd id="errores">0</dd></div>
                 <div><dt>Parejas encontradas</dt><dd id="parejas">0</dd></div>
+                <div><dt>Tiempo</dt><dd id="tiempo">00:00</dd></div>
+                <div><dt>Puntaje</dt><dd id="puntaje">0</dd></div>
             </dl>
             <p id="estado-turno" role="status">Elegí la primera carta.</p>
+            <section id="resultado-final" class="resultado" aria-labelledby="titulo-resultado" hidden>
+                <h3 id="titulo-resultado" tabindex="-1">¡Encontraste todas las parejas!</h3>
+                <dl class="estadisticas">
+                    <div><dt>Nombre</dt><dd id="resultado-jugador"></dd></div>
+                    <div><dt>Nivel</dt><dd id="resultado-nivel"></dd></div>
+                    <div><dt>Intentos</dt><dd id="resultado-intentos"></dd></div>
+                    <div><dt>Errores</dt><dd id="resultado-errores"></dd></div>
+                    <div><dt>Tiempo total</dt><dd id="resultado-tiempo"></dd></div>
+                    <div><dt>Puntaje final</dt><dd id="resultado-puntaje"></dd></div>
+                </dl>
+                <button id="jugar-otra-vez" class="boton-secundario" type="button">Jugar otra vez</button>
+            </section>
             <ul id="tablero" class="tablero" aria-label="Cartas del tablero"></ul>
         </section>
     </main>

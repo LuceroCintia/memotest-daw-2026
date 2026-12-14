@@ -24,20 +24,19 @@
 
     function validarFormulario(evento) {
         var nombreJugador = nombre.value.trim();
-        var dificultad = nivel.value;
-        var nombreValido = nombreJugador.length >= 3 && nombreJugador.length <= 24;
-        var configuracion = MazoBanderas.obtenerNivel(dificultad);
+        var dificultad = MazoBanderas.obtenerNivel(nivel.value);
+        var nombreValido = nombreJugador.length >= 3;
 
         evento.preventDefault();
         estado.textContent = '';
-        mostrarError(nombre, errorNombre, nombreValido ? '' : 'Ingresá entre 3 y 24 caracteres.');
-        mostrarError(nivel, errorNivel, configuracion ? '' : 'Elegí una dificultad.');
+        mostrarError(nombre, errorNombre, nombreValido ? '' : 'Ingresá un nombre de al menos 3 caracteres.');
+        mostrarError(nivel, errorNivel, dificultad ? '' : 'Elegí una dificultad.');
 
         if (!nombreValido) {
             nombre.focus();
-        } else if (!configuracion) {
+        } else if (!dificultad) {
             nivel.focus();
-        } else if (!TableroBanderas.mostrar(nombreJugador, configuracion)) {
+        } else if (!TableroBanderas.mostrar(nombreJugador, dificultad)) {
             estado.textContent = 'No hay suficientes banderas para este nivel.';
         } else {
             inicio.hidden = true;
