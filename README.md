@@ -1,31 +1,36 @@
 # Memotest de Banderas
 
-Proyecto final de Desarrollo y Arquitecturas Web. El juego propone encontrar pares de banderas de países.
+Proyecto final de Desarrollo y Arquitecturas Web. El juego propone encontrar pares de banderas de países en tres niveles de dificultad y ofrece un modo progresivo que recorre la experiencia completa.
 
 ## Enlaces del proyecto
 
 - [Repositorio en GitHub](https://github.com/LuceroCintia/memotest-daw-2026)
-- [Dirección prevista para GitHub Pages](https://lucerocintia.github.io/memotest-daw-2026/)
-
-La publicación en GitHub Pages todavía debe habilitarse desde la configuración del repositorio.
+- [Publicación en GitHub Pages](https://lucerocintia.github.io/memotest-daw-2026/)
 
 ## Funcionalidades implementadas
 
-- Elección del nombre del jugador y de la dificultad antes de comenzar.
+- Elección del nombre, el modo de juego y la dificultad antes de comenzar.
 - Tableros dinámicos de 16, 20 o 36 cartas, según el nivel elegido.
-- Pares de banderas dibujadas con CSS y mezcla aleatoria al iniciar o reiniciar.
+- Modo clásico para jugar un nivel y modo progresivo para avanzar de Fácil a Medio y Difícil sin recargar la página.
+- Acumulación de puntaje y resumen por nivel al finalizar el modo progresivo.
+- Pares de banderas dibujadas con CSS y mezcla aleatoria Fisher–Yates.
 - Control de turnos para impedir seleccionar más de dos cartas, repetir una carta o elegir una pareja ya encontrada.
-- Contadores de intentos, errores y parejas encontradas.
-- Puntaje con penalizaciones diferentes por nivel, descuento por tiempo y bonificación al completar el tablero.
-- Temporizador que comienza con la primera carta y se detiene al terminar la partida.
-- Resultado final con nombre, nivel, intentos, errores, tiempo y puntaje.
+- Contadores de intentos, errores, parejas, tiempo, puntaje y racha actual.
+- Puntaje avanzado con rachas, penalizaciones progresivas, bonus de rapidez y eficiencia.
+- Desglose comprensible del puntaje durante la partida y en el resultado final.
+- Ranking persistente en LocalStorage con nombre, puntaje, nivel, intentos, errores, fecha, hora y duración.
+- Ordenamiento del ranking por puntaje, fecha, duración o nivel, y borrado mediante confirmación dentro de la interfaz.
+- Recuperación segura ante un historial vacío o datos inválidos en LocalStorage.
+- Tema claro u oscuro y preferencia de sonidos guardados en LocalStorage.
+- Sonidos para selección, acierto, error y victoria, con control visible para desactivarlos.
+- Estados de cartas comunicados mediante color, iconos, texto de estado y nombres accesibles.
 - Reinicio sin recargar la página y posibilidad de conservar o cambiar los datos de la partida.
-- Formulario de contacto con validación y preparación de un borrador mediante `mailto:`.
-- Navegación responsive entre el juego, contacto, el repositorio y la dirección prevista de publicación.
+- Formulario de contacto validado con destinatario configurado y preparación de un borrador mediante `mailto:`.
+- Navegación responsive entre juego, contacto, ranking, repositorio y publicación.
 
 ## Inicio y tablero
 
-Abrí `index.html` en un navegador. Ingresá un nombre de al menos tres caracteres, elegí una dificultad y presioná **Comenzar partida**. Si hay un dato inválido, el formulario muestra un mensaje junto al campo correspondiente. Con datos válidos se abre el tablero.
+Abrí `index.html` en un navegador. Ingresá un nombre de al menos tres caracteres y elegí un modo. En el modo clásico también se selecciona una dificultad. En el modo progresivo el juego comienza en Fácil y conserva el puntaje al pasar a Medio y Difícil.
 
 | Dificultad | Filas × columnas | Cartas | Parejas |
 | --- | --- | ---: | ---: |
@@ -33,32 +38,54 @@ Abrí `index.html` en un navegador. Ingresá un nombre de al menos tres caracter
 | Medio | 4 × 5 | 20 | 10 |
 | Difícil | 6 × 6 | 36 | 18 |
 
-Cada partida crea dos cartas por país y las ordena con la mezcla Fisher–Yates. Las cartas arrancan boca abajo. Elegí dos cartas para completar un intento. Si las banderas coinciden, quedan descubiertas y se suma una pareja. Si son distintas, se suma un error y las dos cartas se ocultan en 850 ms. Durante esa pausa, el tablero espera antes de aceptar otra selección. Una carta seleccionada o emparejada queda fuera de las selecciones válidas.
+Las cartas arrancan boca abajo. Cada dos selecciones se completa un intento. Si las banderas coinciden, quedan descubiertas y aumenta la racha; si son distintas, se suma un error y se ocultan en 850 ms. Durante esa pausa el tablero no acepta otra selección.
 
-Los contadores muestran intentos, errores y parejas encontradas.
+## Modo progresivo
 
-## Reiniciar o cambiar los datos
-
-Usá **Reiniciar partida** durante el juego o **Jugar otra vez** desde el resultado final para conservar el nombre y el nivel. Las cartas se vuelven a mezclar y aparecen boca abajo. Los contadores, el puntaje y el reloj vuelven a cero. El reloj empieza de nuevo al destapar la primera carta.
-
-Usá **Volver al inicio** para editar el nombre, la dificultad o ambos. Las dos opciones funcionan en la misma página y cancelan cualquier espera que haya quedado pendiente.
+El modo progresivo recorre Fácil, Medio y Difícil. Después de cada uno se muestra el resultado del nivel y un botón para continuar sin recargar la página. El puntaje obtenido se acumula. Al finalizar Difícil se presenta un resumen general con puntaje, intentos, errores y duración de cada etapa, y se guarda una entrada consolidada en el ranking con nivel **Progresivo**.
 
 ## Tiempo y puntaje
 
-El tiempo empieza al destapar la primera carta y se detiene al encontrar la última pareja. Se cuenta un punto de penalización por cada segundo completo. El puntaje, visible durante toda la partida, se calcula así.
+El tiempo empieza al destapar la primera carta y se detiene al encontrar la última pareja. El puntaje de cada nivel se mantiene entre `0` y `99999`.
 
-`puntaje = máximo(0, 100 × parejas − penalización por error × errores − segundos + bonificación)`
+### Componentes de la fórmula
 
-La penalización por error es de 10 puntos en Fácil, 20 en Medio y 30 en Difícil. La bonificación es de 300 puntos al completar todas las parejas y de 0 durante el juego. Por ejemplo, completar Fácil con 2 errores en 45 segundos da `800 − 20 − 45 + 300 = 1035` puntos.
+- Base: `100 × parejas encontradas`.
+- Racha: por cada acierto consecutivo se suma `mínimo(100, 20 × longitud de la racha)`. Los bonus obtenidos se acumulan durante el nivel.
+- Errores consecutivos: cada error resta `penalización del nivel × longitud de la racha de errores`. La penalización base es 10 en Fácil, 20 en Medio y 30 en Difícil.
+- Tiempo: se resta un punto por segundo, con un máximo de 3600 puntos de descuento.
+- Finalización: al terminar se suman 300 puntos.
+- Rapidez: al terminar se suma `máximo(0, mínimo(300, (12 × parejas totales − segundos) × 2))`.
+- Eficiencia: al terminar se suma `máximo(0, mínimo(250, 250 − 25 × intentos extra))`, donde los intentos extra son los que superan la cantidad mínima de parejas.
 
-Al terminar se bloquean las selecciones y se muestra el resultado con el nombre del jugador, el nivel, los intentos, los errores, el tiempo total y el puntaje final.
+La fórmula final es:
+
+`puntaje = limitar(0, 99999, base + rachas + finalización + rapidez + eficiencia − errores consecutivos − tiempo)`
+
+Ejemplo: una partida perfecta en Fácil, con 8 intentos, 0 errores y 60 segundos, obtiene 800 puntos por parejas, 600 por la racha completa, 300 por finalización, 72 por rapidez y 250 por eficiencia, y resta 60 por tiempo. El resultado es `800 + 600 + 300 + 72 + 250 − 60 = 1962` puntos.
+
+En el modo progresivo, el puntaje general es la suma de los puntajes finales de Fácil, Medio y Difícil.
+
+## Ranking local
+
+Cada partida clásica terminada se guarda en LocalStorage. En el modo progresivo se guarda el resultado consolidado después de completar los tres niveles. El modal **Ranking** permite ordenar el historial y borrarlo. La confirmación de borrado se presenta dentro de la interfaz; no se utilizan diálogos nativos del navegador.
+
+Los registros dañados, incompletos o con valores fuera de los límites se descartan de forma segura. El historial conserva como máximo las 100 entradas más recientes.
+
+## Tema, accesibilidad y sonidos
+
+Los controles **Modo oscuro** y **Sonidos** guardan su preferencia en LocalStorage y la restauran en visitas posteriores. La interfaz conserva foco visible, nombres accesibles y mensajes de estado. Las cartas seleccionadas, incorrectas y emparejadas se distinguen también con símbolos, texto y etiquetas accesibles, sin depender únicamente del color.
+
+Los sonidos se sintetizan en el navegador con Web Audio a partir de frecuencias declaradas en `js/sonidos.js`. Son una creación programática propia del proyecto: no incluyen grabaciones, fuentes ni material de terceros y no requieren una licencia externa adicional.
+
+## Reiniciar o cambiar los datos
+
+**Reiniciar partida** vuelve a mezclar el nivel actual y reinicia sus contadores. **Jugar otra vez** repite una partida clásica o inicia una nueva serie progresiva. **Volver al inicio** permite cambiar el nombre, el modo o la dificultad y cancela cualquier espera pendiente.
 
 ## Contacto
 
-Abrí **Contacto** desde la navegación. El formulario verifica que el nombre sea alfanumérico (admite espacios y tildes), que el correo tenga un formato válido y que el mensaje supere los cinco caracteres después de recortar los espacios exteriores. Los errores aparecen junto a cada campo.
+La página de contacto valida nombre, correo y mensaje. El destinatario configurado en `js/contacto.js` es `cintia.lucero@alumnos.uai.edu.ar`. Con datos válidos, **Abrir borrador de correo** prepara el destinatario, el asunto y el contenido mediante `mailto:` para que el usuario revise y envíe el mensaje desde su cliente de correo.
 
-Para habilitar el borrador, completá la variable `destinatarioContacto` en `js/contacto.js` con el correo del proyecto. Con datos válidos y un destinatario configurado, **Abrir borrador de correo** usa `mailto:` para preparar el destinatario, el asunto y el contenido en el cliente de correo del usuario. El usuario revisa y envía el mensaje desde ese cliente.
+## Tecnologías y restricciones
 
-## Tecnologías
-
-HTML5 semántico, CSS3 con Flexbox y JavaScript ES5 en modo estricto.
+HTML5 semántico, CSS3 con Flexbox y JavaScript ES5 en modo estricto. La lógica no utiliza frameworks, librerías, módulos ES6, eventos inline, CSS Grid, Float ni diálogos `alert`, `prompt` o `confirm`.
