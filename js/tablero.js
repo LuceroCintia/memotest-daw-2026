@@ -55,16 +55,29 @@ var TableroBanderas = (function () {
     }
 
     function mostrarResultado() {
+        var segundos = PartidaBanderas.obtenerSegundos(partida, Date.now());
+        var puntajeFinal = PartidaBanderas.calcularPuntaje(partida, segundos);
+
         detenerReloj();
         resumen.jugador.textContent = partida.jugador;
         resumen.nivel.textContent = partida.nivel.nombre;
         resumen.intentos.textContent = partida.intentos;
         resumen.errores.textContent = partida.errores;
         resumen.tiempo.textContent = tiempo.textContent;
-        resumen.puntaje.textContent = puntaje.textContent;
+        resumen.puntaje.textContent = puntajeFinal;
+        puntaje.textContent = puntajeFinal;
         estadoTurno.textContent = 'Encontraste todas las parejas.';
         botonReiniciar.hidden = true;
         resultadoFinal.hidden = false;
+        RankingBanderas.registrar({
+            nombre: partida.jugador,
+            puntaje: puntajeFinal,
+            nivel: partida.nivel.nombre,
+            intentos: partida.intentos,
+            errores: partida.errores,
+            fecha: new Date().toISOString(),
+            duracion: segundos
+        });
         tituloResultado.focus();
     }
 

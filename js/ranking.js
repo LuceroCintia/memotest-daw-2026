@@ -1,0 +1,183 @@
+'use strict';
+
+var RankingBanderas = (function () {
+    var botonAbrir = document.getElementById('abrir-ranking');
+    var modal = document.getElementById('modal-ranking');
+    var dialogo = document.getElementById('dialogo-ranking');
+    var botonCerrar = document.getElementById('cerrar-ranking');
+    var ordenar = document.getElementById('orden-ranking');
+    var cuerpo = document.getElementById('cuerpo-ranking');
+    var vacio = document.getElementById('ranking-vacio');
+    var botonBorrar = document.getElementById('borrar-historial');
+    var confirmacion = document.getElementById('confirmar-borrado');
+    var botonConfirmar = document.getElementById('confirmar-borrar');
+    var botonCancelar = document.getElementById('cancelar-borrar');
+    var estado = document.getElementById('estado-ranking');
+    var focoAnterior = null;
+
+    function formatearDuracion(segundos) {
+        var minutos = Math.floor(segundos / 60);
+        var resto = segundos % 60;
+
+        return (minutos < 10 ? '0' : '') + minutos + ':' + (resto < 10 ? '0' : '') + resto;
+    }
+
+    function formatearFecha(fechaIso) {
+        return new Date(fechaIso).toLocaleString('es-AR', {
+            dateStyle: 'short',
+            timeStyle: 'short'
+        });
+    }
+
+    function compararNivel(a, b) {
+        var orden = { 'Progresivo': 4, 'Difícil': 3, 'Medio': 2, 'Fácil': 1 };
+
+        return orden[b.nivel] - orden[a.nivel] || b.puntaje - a.puntaje;
+    }
+
+    function ordenarRegistros(registros) {
+        var criterio = ordenar.value;
+
+        registros.sort(function (a, b) {
+            if (criterio === 'fecha') {
+                return new Date(b.fecha).getTime() - new Date(a.fecha).getTime();
+            }
+            if (criterio === 'duracion') {
+                return a.duracion - b.duracion || b.puntaje - a.puntaje;
+            }
+            if (criterio === 'nivel') {
+                return compararNivel(a, b);
+            }
+            return b.puntaje - a.puntaje || a.duracion - b.duracion;
+        });
+        return registros;
+    }
+
+    function crearCelda(fila, texto) {
+        var celda = document.createElement('td');
+
+        celda.textContent = texto;
+        fila.appendChild(celda);
+    }
+
+    function renderizar() {
+        var registros = ordenarRegistros(AlmacenamientoBanderas.obtenerHistorial());
+        var fragmento = document.createDocumentFragment();
+        var indice;
+        var fila;
+        var registro;
+
+        cuerpo.textContent = '';
+        vacio.hidden = registros.length > 0;
+        botonBorrar.disabled = registros.length === 0;
+
+        for (indice = 0; indice < registros.length; indice += 1) {
+            registro = registros[indice];
+            fila = document.createElement('tr');
+            crearCelda(fila, String(indice + 1));
+            crearCelda(fila, registro.nombre);
+            crearCelda(fila, String(registro.puntaje));
+            crearCelda(fila, registro.nivel);
+            crearCelda(fila, String(registro.intentos));
+            crearCelda(fila, String(registro.errores));
+            crearCelda(fila, formatearDuracion(registro.duracion));
+            crearCelda(fila, formatearFecha(registro.fecha));
+            fragmento.appendChild(fila);
+        }
+        cuerpo.appendChild(fragmento);
+    }
+
+    function obtenerControles() {
+        return dialogo.querySelectorAll('button:not([disabled]), select:not([disabled])');
+    }
+
+    function mantenerFoco(evento) {
+        var controles;
+        var primero;
+        var ultimo;
+
+        if (evento.key !== 'Tab') {
+            return;
+        }
+
+        controles = obtenerControles();
+        primero = controles[0];
+        ultimo = controles[controles.length - 1];
+        if (evento.shiftKey && document.activeElement === primero) {
+            evento.preventDefault();
+            ultimo.focus();
+        } else if (!evento.shiftKey && document.activeElement === ultimo) {
+            evento.preventDefault();
+            primero.focus();
+        }
+    }
+
+    function cerrar() {
+        modal.hidden = true;
+        document.body.classList.remove('modal-abierto');
+        confirmacion.hidden = true;
+        estado.textContent = '';
+        document.removeEventListener('keydown', manejarTeclado);
+        if (focoAnterior) {
+            focoAnterior.focus();
+        }
+    }
+
+    function manejarTeclado(evento) {
+        if (evento.key === 'Escape') {
+            cerrar();
+        } else {
+            mantenerFoco(evento);
+        }
+    }
+
+    function abrir() {
+        focoAnterior = document.activeElement;
+        confirmacion.hidden = true;
+        estado.textContent = '';
+        renderizar();
+        modal.hidden = false;
+        document.body.classList.add('modal-abierto');
+        document.addEventListener('keydown', manejarTeclado);
+        botonCerrar.focus();
+    }
+
+    function pedirConfirmacion() {
+        confirmacion.hidden = false;
+        botonConfirmar.focus();
+    }
+
+    function cancelarBorrado() {
+        confirmacion.hidden = true;
+        botonBorrar.focus();
+    }
+
+    function borrar() {
+        AlmacenamientoBanderas.borrarHistorial();
+        confirmacion.hidden = true;
+        estado.textContent = 'El historial fue eliminado.';
+        renderizar();
+        botonCerrar.focus();
+    }
+
+    function registrar(registro) {
+        var guardado = AlmacenamientoBanderas.guardarPartida(registro);
+
+        if (!modal.hidden) {
+            renderizar();
+        }
+        return guardado;
+    }
+
+    botonAbrir.addEventListener('click', abrir);
+    botonCerrar.addEventListener('click', cerrar);
+    ordenar.addEventListener('change', renderizar);
+    botonBorrar.addEventListener('click', pedirConfirmacion);
+    botonCancelar.addEventListener('click', cancelarBorrado);
+    botonConfirmar.addEventListener('click', borrar);
+
+    return {
+        registrar: registrar,
+        abrir: abrir
+    };
+}());
