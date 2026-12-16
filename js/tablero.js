@@ -186,6 +186,7 @@ var TableroBanderas = (function () {
                 duracion: actualizacion.segundos
             });
         }
+        SonidosBanderas.reproducir('victoria');
         tituloResultado.focus();
     }
 
@@ -244,13 +245,16 @@ var TableroBanderas = (function () {
         if (resultado.tipo === 'final') {
             mostrarResultado();
         } else if (resultado.tipo === 'primera') {
+            SonidosBanderas.reproducir('seleccion');
             if (reloj === null) {
                 reloj = window.setInterval(actualizarTiempoYPuntaje, 1000);
             }
             estadoTurno.textContent = 'Elegí la segunda carta.';
         } else if (resultado.tipo === 'acierto') {
+            SonidosBanderas.reproducir('acierto');
             estadoTurno.textContent = 'Pareja encontrada. Racha de ' + partida.rachaAciertos + '.';
         } else {
+            SonidosBanderas.reproducir('error');
             estadoTurno.textContent = 'Las banderas no coinciden. La penalización aumenta si volvés a errar.';
             vistas[resultado.indices[0]].boton.className += ' carta-incorrecta';
             vistas[resultado.indices[1]].boton.className += ' carta-incorrecta';
