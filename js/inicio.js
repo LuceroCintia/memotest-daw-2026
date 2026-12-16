@@ -3,14 +3,17 @@
 (function () {
     var formulario = document.getElementById('formulario-inicio');
     var nombre = document.getElementById('nombre');
+    var modo = document.getElementById('modo');
     var nivel = document.getElementById('nivel');
     var errorNombre = document.getElementById('error-nombre');
     var errorNivel = document.getElementById('error-nivel');
     var estado = document.getElementById('estado-inicio');
     var inicio = document.getElementById('inicio');
-    var partida = document.getElementById('partida');
+    var seccionPartida = document.getElementById('partida');
     var tituloPartida = document.getElementById('titulo-partida');
     var volverInicio = document.getElementById('volver-inicio');
+    var clavesProgresivas = ['facil', 'medio', 'dificil'];
+    var serie = null;
 
     function mostrarError(campo, salida, mensaje) {
         salida.textContent = mensaje;
@@ -22,9 +25,57 @@
         }
     }
 
+    function actualizarModo() {
+        var progresivo = modo.value === 'progresivo';
+
+        nivel.disabled = progresivo;
+        if (progresivo) {
+            nivel.value = 'facil';
+            mostrarError(nivel, errorNivel, '');
+        }
+    }
+
+    function mostrarSeccionPartida() {
+        inicio.hidden = true;
+        seccionPartida.hidden = false;
+        tituloPartida.focus();
+    }
+
+    function reiniciarSerie() {
+        serie = {
+            indice: 0,
+            puntaje: 0,
+            resultados: []
+        };
+        iniciarNivelProgresivo();
+        mostrarSeccionPartida();
+    }
+
+    function avanzarNivel(resultado) {
+        serie.resultados.push(resultado);
+        serie.puntaje = resultado.puntajeTotal;
+        serie.indice += 1;
+        iniciarNivelProgresivo();
+        tituloPartida.focus();
+    }
+
+    function iniciarNivelProgresivo() {
+        var dificultad = MazoBanderas.obtenerNivel(clavesProgresivas[serie.indice]);
+
+        TableroBanderas.mostrar(nombre.value.trim(), dificultad, {
+            modo: 'progresivo',
+            puntajeAcumulado: serie.puntaje,
+            resultadosPrevios: serie.resultados.slice(),
+            esUltimoNivel: serie.indice === clavesProgresivas.length - 1,
+            alContinuar: avanzarNivel,
+            alReiniciarSerie: reiniciarSerie
+        });
+    }
+
     function validarFormulario(evento) {
         var nombreJugador = nombre.value.trim();
-        var dificultad = MazoBanderas.obtenerNivel(nivel.value);
+        var esProgresivo = modo.value === 'progresivo';
+        var dificultad = esProgresivo ? MazoBanderas.obtenerNivel('facil') : MazoBanderas.obtenerNivel(nivel.value);
         var nombreValido = nombreJugador.length >= 3;
 
         evento.preventDefault();
@@ -36,22 +87,25 @@
             nombre.focus();
         } else if (!dificultad) {
             nivel.focus();
-        } else if (!TableroBanderas.mostrar(nombreJugador, dificultad)) {
+        } else if (esProgresivo) {
+            reiniciarSerie();
+        } else if (!TableroBanderas.mostrar(nombreJugador, dificultad, { modo: 'clasico' })) {
             estado.textContent = 'No hay suficientes banderas para este nivel.';
         } else {
-            inicio.hidden = true;
-            partida.hidden = false;
-            tituloPartida.focus();
+            mostrarSeccionPartida();
         }
     }
 
     function volverAlFormulario() {
         TableroBanderas.cerrar();
-        partida.hidden = true;
+        serie = null;
+        seccionPartida.hidden = true;
         inicio.hidden = false;
         nombre.focus();
     }
 
+    modo.addEventListener('change', actualizarModo);
     formulario.addEventListener('submit', validarFormulario);
     volverInicio.addEventListener('click', volverAlFormulario);
+    actualizarModo();
 }());

@@ -39,6 +39,13 @@
                 <input id="nombre" name="nombre" type="text" required minlength="3" autocomplete="name" aria-describedby="error-nombre">
                 <p id="error-nombre" class="error" aria-live="polite"></p>
 
+                <label for="modo">Modo de juego</label>
+                <select id="modo" name="modo" aria-describedby="ayuda-modo">
+                    <option value="clasico">Clásico · un nivel</option>
+                    <option value="progresivo">Progresivo · Fácil a Difícil</option>
+                </select>
+                <p id="ayuda-modo" class="ayuda-campo">En el modo progresivo el puntaje se acumula entre los tres niveles.</p>
+
                 <label for="nivel">Dificultad</label>
                 <select id="nivel" name="nivel" required aria-describedby="error-nivel">
                     <option value="">Elegí un nivel</option>
@@ -70,8 +77,10 @@
                 <div><dt>Parejas encontradas</dt><dd id="parejas">0</dd></div>
                 <div><dt>Tiempo</dt><dd id="tiempo">00:00</dd></div>
                 <div><dt>Puntaje</dt><dd id="puntaje">0</dd></div>
+                <div><dt>Racha</dt><dd id="racha">0</dd></div>
             </dl>
             <p id="estado-turno" role="status">Elegí la primera carta.</p>
+            <p id="puntaje-detalle" class="puntaje-detalle"></p>
             <section id="resultado-final" class="resultado" aria-labelledby="titulo-resultado" hidden>
                 <h3 id="titulo-resultado" tabindex="-1">¡Encontraste todas las parejas!</h3>
                 <dl class="estadisticas">
@@ -82,6 +91,24 @@
                     <div><dt>Tiempo total</dt><dd id="resultado-tiempo"></dd></div>
                     <div><dt>Puntaje final</dt><dd id="resultado-puntaje"></dd></div>
                 </dl>
+                <section class="detalle-resultado" aria-labelledby="titulo-desglose">
+                    <h4 id="titulo-desglose">Cómo se formó el puntaje</h4>
+                    <dl class="desglose-puntaje">
+                        <div><dt>Parejas</dt><dd id="desglose-base"></dd></div>
+                        <div><dt>Rachas</dt><dd id="desglose-racha"></dd></div>
+                        <div><dt>Errores consecutivos</dt><dd id="desglose-errores"></dd></div>
+                        <div><dt>Tiempo</dt><dd id="desglose-tiempo"></dd></div>
+                        <div><dt>Finalización</dt><dd id="desglose-final"></dd></div>
+                        <div><dt>Rapidez</dt><dd id="desglose-rapidez"></dd></div>
+                        <div><dt>Eficiencia</dt><dd id="desglose-eficiencia"></dd></div>
+                    </dl>
+                </section>
+                <p id="mensaje-progreso" class="mensaje-progreso" role="status"></p>
+                <section id="resumen-progresivo" class="resumen-progresivo" aria-labelledby="titulo-resumen-progresivo" hidden>
+                    <h4 id="titulo-resumen-progresivo">Resumen del modo progresivo</h4>
+                    <div id="niveles-completados" class="niveles-completados"></div>
+                </section>
+                <button id="continuar-nivel" class="boton-secundario" type="button" hidden>Continuar al siguiente nivel</button>
                 <button id="jugar-otra-vez" class="boton-secundario" type="button">Jugar otra vez</button>
             </section>
             <ul id="tablero" class="tablero" aria-label="Cartas del tablero"></ul>

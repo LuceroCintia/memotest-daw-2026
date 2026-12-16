@@ -289,6 +289,18 @@ h3 {
     font-weight: 700;
 }
 
+.ayuda-campo {
+    margin: -0.15rem 0 0.2rem;
+    color: rgba(33, 52, 95, 0.7);
+    font-size: 0.84rem;
+}
+
+.formulario select:disabled {
+    background: var(--crema-profundo);
+    color: rgba(33, 52, 95, 0.72);
+    cursor: not-allowed;
+}
+
 .formulario input,
 .formulario select,
 .formulario textarea,
@@ -475,6 +487,12 @@ h3 {
     font-weight: 700;
 }
 
+.puntaje-detalle {
+    margin: -0.35rem 0 0.85rem;
+    color: rgba(33, 52, 95, 0.72);
+    font-size: 0.85rem;
+}
+
 .resultado {
     position: relative;
     overflow: hidden;
@@ -512,6 +530,86 @@ h3 {
 
 .resultado .estadisticas {
     margin-bottom: 1rem;
+}
+
+.detalle-resultado {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 1rem;
+    padding: 0.9rem;
+    border: 1px solid var(--borde);
+    border-radius: 0.85rem;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.detalle-resultado h4,
+.resumen-progresivo h4 {
+    margin: 0 0 0.7rem;
+    color: var(--azul);
+}
+
+.desglose-puntaje {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin: 0;
+}
+
+.desglose-puntaje > div {
+    display: flex;
+    flex: 1 1 9rem;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px dashed var(--borde);
+}
+
+.desglose-puntaje dd {
+    margin: 0;
+    font-weight: 800;
+}
+
+.mensaje-progreso {
+    position: relative;
+    z-index: 1;
+    color: var(--azul-intenso);
+    font-weight: 750;
+}
+
+.resumen-progresivo {
+    position: relative;
+    z-index: 1;
+    margin: 1rem 0;
+}
+
+.niveles-completados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.resumen-nivel {
+    flex: 1 1 12rem;
+    padding: 0.8rem;
+    border: 1px solid var(--borde);
+    border-radius: 0.75rem;
+    background: var(--blanco);
+}
+
+.resumen-nivel h5,
+.resumen-nivel p {
+    margin: 0;
+}
+
+.resumen-nivel h5 {
+    color: var(--azul);
+    font-size: 1rem;
+}
+
+.resumen-nivel p {
+    margin-top: 0.25rem;
+    color: rgba(33, 52, 95, 0.72);
+    font-size: 0.85rem;
 }
 
 .tablero {
