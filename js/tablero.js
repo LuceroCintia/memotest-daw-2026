@@ -7,13 +7,19 @@ var TableroBanderas = (function () {
     var errores = document.getElementById('errores');
     var parejas = document.getElementById('parejas');
     var puntaje = document.getElementById('puntaje');
+    var racha = document.getElementById('racha');
     var tiempo = document.getElementById('tiempo');
     var estadoTurno = document.getElementById('estado-turno');
+    var detallePuntaje = document.getElementById('puntaje-detalle');
     var tituloPartida = document.getElementById('titulo-partida');
     var botonReiniciar = document.getElementById('reiniciar-partida');
     var botonJugarOtraVez = document.getElementById('jugar-otra-vez');
+    var botonContinuar = document.getElementById('continuar-nivel');
     var resultadoFinal = document.getElementById('resultado-final');
     var tituloResultado = document.getElementById('titulo-resultado');
+    var mensajeProgreso = document.getElementById('mensaje-progreso');
+    var resumenProgresivo = document.getElementById('resumen-progresivo');
+    var nivelesCompletados = document.getElementById('niveles-completados');
     var resumen = {
         jugador: document.getElementById('resultado-jugador'),
         nivel: document.getElementById('resultado-nivel'),
@@ -22,16 +28,21 @@ var TableroBanderas = (function () {
         tiempo: document.getElementById('resultado-tiempo'),
         puntaje: document.getElementById('resultado-puntaje')
     };
+    var resumenDesglose = {
+        base: document.getElementById('desglose-base'),
+        bonusRacha: document.getElementById('desglose-racha'),
+        penalizacionErrores: document.getElementById('desglose-errores'),
+        penalizacionTiempo: document.getElementById('desglose-tiempo'),
+        bonusFinal: document.getElementById('desglose-final'),
+        bonusRapidez: document.getElementById('desglose-rapidez'),
+        bonusEficiencia: document.getElementById('desglose-eficiencia')
+    };
     var partida = null;
+    var configuracion = null;
+    var ultimoResultado = null;
     var vistas = [];
     var espera = null;
     var reloj = null;
-
-    function actualizarContadores() {
-        intentos.textContent = partida.intentos;
-        errores.textContent = partida.errores;
-        parejas.textContent = partida.parejas + ' / ' + (partida.cartas.length / 2);
-    }
 
     function formatearTiempo(segundos) {
         var minutos = Math.floor(segundos / 60);
@@ -40,11 +51,28 @@ var TableroBanderas = (function () {
         return (minutos < 10 ? '0' : '') + minutos + ':' + (resto < 10 ? '0' : '') + resto;
     }
 
+    function puntajeAcumulado() {
+        return configuracion && configuracion.modo === 'progresivo' ? configuracion.puntajeAcumulado : 0;
+    }
+
+    function actualizarContadores() {
+        intentos.textContent = partida.intentos;
+        errores.textContent = partida.errores;
+        parejas.textContent = partida.parejas + ' / ' + (partida.cartas.length / 2);
+        racha.textContent = partida.rachaAciertos;
+    }
+
     function actualizarTiempoYPuntaje() {
         var segundos = PartidaBanderas.obtenerSegundos(partida, Date.now());
+        var desglose = PartidaBanderas.obtenerDesglose(partida, segundos);
+        var total = puntajeAcumulado() + desglose.total;
 
         tiempo.textContent = formatearTiempo(segundos);
-        puntaje.textContent = PartidaBanderas.calcularPuntaje(partida, segundos);
+        puntaje.textContent = total;
+        detallePuntaje.textContent = 'Parejas ' + desglose.base + ' + rachas ' + desglose.bonusRacha +
+            ' − errores ' + desglose.penalizacionErrores + ' − tiempo ' + desglose.penalizacionTiempo +
+            (puntajeAcumulado() ? ' + acumulado ' + puntajeAcumulado() : '') + ' = ' + total;
+        return { segundos: segundos, desglose: desglose, total: total };
     }
 
     function detenerReloj() {
@@ -54,17 +82,111 @@ var TableroBanderas = (function () {
         }
     }
 
+    function mostrarDesglose(desglose) {
+        resumenDesglose.base.textContent = '+' + desglose.base;
+        resumenDesglose.bonusRacha.textContent = '+' + desglose.bonusRacha;
+        resumenDesglose.penalizacionErrores.textContent = '−' + desglose.penalizacionErrores;
+        resumenDesglose.penalizacionTiempo.textContent = '−' + desglose.penalizacionTiempo;
+        resumenDesglose.bonusFinal.textContent = '+' + desglose.bonusFinal;
+        resumenDesglose.bonusRapidez.textContent = '+' + desglose.bonusRapidez;
+        resumenDesglose.bonusEficiencia.textContent = '+' + desglose.bonusEficiencia;
+    }
+
+    function crearResumenNivel(resultado) {
+        var tarjeta = document.createElement('article');
+        var titulo = document.createElement('h5');
+        var texto = document.createElement('p');
+
+        tarjeta.className = 'resumen-nivel';
+        titulo.textContent = resultado.nivel;
+        texto.textContent = resultado.puntajeNivel + ' puntos · ' + resultado.intentos + ' intentos · ' +
+            resultado.errores + ' errores · ' + formatearTiempo(resultado.duracion);
+        tarjeta.appendChild(titulo);
+        tarjeta.appendChild(texto);
+        return tarjeta;
+    }
+
+    function mostrarResumenGeneral(resultados) {
+        var fragmento = document.createDocumentFragment();
+        var indice;
+        var intentosTotales = 0;
+        var erroresTotales = 0;
+        var duracionTotal = 0;
+
+        nivelesCompletados.textContent = '';
+        for (indice = 0; indice < resultados.length; indice += 1) {
+            intentosTotales += resultados[indice].intentos;
+            erroresTotales += resultados[indice].errores;
+            duracionTotal += resultados[indice].duracion;
+            fragmento.appendChild(crearResumenNivel(resultados[indice]));
+        }
+        nivelesCompletados.appendChild(fragmento);
+        resumenProgresivo.hidden = false;
+        RankingBanderas.registrar({
+            nombre: partida.jugador,
+            puntaje: ultimoResultado.puntajeTotal,
+            nivel: 'Progresivo',
+            intentos: intentosTotales,
+            errores: erroresTotales,
+            fecha: new Date().toISOString(),
+            duracion: duracionTotal
+        });
+    }
+
     function mostrarResultado() {
+        var actualizacion = actualizarTiempoYPuntaje();
+        var resultados;
+
         detenerReloj();
+        ultimoResultado = {
+            jugador: partida.jugador,
+            nivel: partida.nivel.nombre,
+            intentos: partida.intentos,
+            errores: partida.errores,
+            duracion: actualizacion.segundos,
+            puntajeNivel: actualizacion.desglose.total,
+            puntajeTotal: actualizacion.total,
+            rachaMaxima: partida.rachaMaxima,
+            desglose: actualizacion.desglose
+        };
         resumen.jugador.textContent = partida.jugador;
         resumen.nivel.textContent = partida.nivel.nombre;
         resumen.intentos.textContent = partida.intentos;
         resumen.errores.textContent = partida.errores;
-        resumen.tiempo.textContent = tiempo.textContent;
-        resumen.puntaje.textContent = puntaje.textContent;
+        resumen.tiempo.textContent = formatearTiempo(actualizacion.segundos);
+        resumen.puntaje.textContent = actualizacion.total;
+        mostrarDesglose(actualizacion.desglose);
         estadoTurno.textContent = 'Encontraste todas las parejas.';
         botonReiniciar.hidden = true;
         resultadoFinal.hidden = false;
+        botonContinuar.hidden = true;
+        botonJugarOtraVez.hidden = false;
+        mensajeProgreso.textContent = '';
+
+        if (configuracion.modo === 'progresivo') {
+            if (configuracion.esUltimoNivel) {
+                resultados = configuracion.resultadosPrevios.concat([ultimoResultado]);
+                mensajeProgreso.textContent = 'Completaste los tres niveles. Este es tu resultado general.';
+                botonJugarOtraVez.textContent = 'Jugar el modo progresivo otra vez';
+                mostrarResumenGeneral(resultados);
+            } else {
+                mensajeProgreso.textContent = 'Nivel completado. Tu puntaje se conservará al avanzar.';
+                botonContinuar.hidden = false;
+                botonJugarOtraVez.hidden = true;
+            }
+        } else {
+            botonJugarOtraVez.textContent = 'Jugar otra vez';
+            RankingBanderas.registrar({
+                nombre: partida.jugador,
+                puntaje: ultimoResultado.puntajeTotal,
+                nivel: partida.nivel.nombre,
+                intentos: partida.intentos,
+                errores: partida.errores,
+                fecha: new Date().toISOString(),
+                duracion: actualizacion.segundos
+            });
+        }
+        SonidosBanderas.reproducir('victoria');
         tituloResultado.focus();
     }
 
@@ -96,8 +218,8 @@ var TableroBanderas = (function () {
                 etiqueta += ', pareja encontrada';
             } else if (!oculta) {
                 vista.boton.className += ' carta-seleccionada';
+                etiqueta += ', seleccionada';
             }
-
             vista.boton.setAttribute('aria-label', etiqueta);
         }
     }
@@ -123,16 +245,21 @@ var TableroBanderas = (function () {
         if (resultado.tipo === 'final') {
             mostrarResultado();
         } else if (resultado.tipo === 'primera') {
+            SonidosBanderas.reproducir('seleccion');
             if (reloj === null) {
                 reloj = window.setInterval(actualizarTiempoYPuntaje, 1000);
             }
             estadoTurno.textContent = 'Elegí la segunda carta.';
         } else if (resultado.tipo === 'acierto') {
-            estadoTurno.textContent = 'Pareja encontrada.';
+            SonidosBanderas.reproducir('acierto');
+            estadoTurno.textContent = 'Pareja encontrada. Racha de ' + partida.rachaAciertos + '.';
         } else {
-            estadoTurno.textContent = 'Las banderas no coinciden.';
+            SonidosBanderas.reproducir('error');
+            estadoTurno.textContent = 'Las banderas no coinciden. La penalización aumenta si volvés a errar.';
             vistas[resultado.indices[0]].boton.className += ' carta-incorrecta';
             vistas[resultado.indices[1]].boton.className += ' carta-incorrecta';
+            vistas[resultado.indices[0]].boton.setAttribute('aria-label', vistas[resultado.indices[0]].boton.getAttribute('aria-label') + ', no coincide');
+            vistas[resultado.indices[1]].boton.setAttribute('aria-label', vistas[resultado.indices[1]].boton.getAttribute('aria-label') + ', no coincide');
             espera = window.setTimeout(ocultarCartasIncorrectas, 850);
         }
     }
@@ -164,11 +291,10 @@ var TableroBanderas = (function () {
         boton.addEventListener('click', seleccionarCarta);
         casilla.appendChild(boton);
         vistas.push({ boton: boton, cara: cara, reverso: reverso });
-
         return casilla;
     }
 
-    function cerrar() {
+    function limpiarPartida() {
         var campos = Object.keys(resumen);
         var indice;
 
@@ -177,17 +303,25 @@ var TableroBanderas = (function () {
             window.clearTimeout(espera);
             espera = null;
         }
-
         partida = null;
+        ultimoResultado = null;
         vistas = [];
         tablero.textContent = '';
         resultadoFinal.hidden = true;
+        resumenProgresivo.hidden = true;
+        nivelesCompletados.textContent = '';
+        detallePuntaje.textContent = '';
         for (indice = 0; indice < campos.length; indice += 1) {
             resumen[campos[indice]].textContent = '';
         }
     }
 
-    function mostrar(jugador, nivel) {
+    function cerrar() {
+        limpiarPartida();
+        configuracion = null;
+    }
+
+    function mostrar(jugador, nivel, opciones) {
         var cartas = MazoBanderas.crearMazo(nivel);
         var fragmento = document.createDocumentFragment();
         var indice;
@@ -196,7 +330,10 @@ var TableroBanderas = (function () {
             return false;
         }
 
-        cerrar();
+        limpiarPartida();
+        configuracion = opciones || { modo: 'clasico' };
+        configuracion.puntajeAcumulado = configuracion.puntajeAcumulado || 0;
+        configuracion.resultadosPrevios = configuracion.resultadosPrevios || [];
         partida = PartidaBanderas.crear(cartas, jugador, nivel);
 
         for (indice = 0; indice < cartas.length; indice += 1) {
@@ -205,22 +342,42 @@ var TableroBanderas = (function () {
 
         tablero.className = 'tablero columnas-' + nivel.columnas;
         tablero.appendChild(fragmento);
-        datosPartida.textContent = jugador + ' · ' + nivel.nombre + ' · ' + cartas.length + ' cartas';
+        datosPartida.textContent = jugador + ' · ' + nivel.nombre + ' · ' + cartas.length + ' cartas' +
+            (configuracion.modo === 'progresivo' ? ' · Modo progresivo' : '');
         botonReiniciar.hidden = false;
+        botonContinuar.hidden = true;
+        botonJugarOtraVez.hidden = true;
         estadoTurno.textContent = 'Elegí la primera carta.';
         actualizarContadores();
         actualizarTiempoYPuntaje();
         return true;
     }
 
-    function reiniciar() {
-        if (partida && mostrar(partida.jugador, partida.nivel)) {
+    function reiniciarNivel() {
+        var opciones = configuracion;
+
+        if (partida && mostrar(partida.jugador, partida.nivel, opciones)) {
             tituloPartida.focus();
         }
     }
 
-    botonReiniciar.addEventListener('click', reiniciar);
-    botonJugarOtraVez.addEventListener('click', reiniciar);
+    function jugarOtraVez() {
+        if (configuracion.modo === 'progresivo' && configuracion.esUltimoNivel && configuracion.alReiniciarSerie) {
+            configuracion.alReiniciarSerie();
+        } else {
+            reiniciarNivel();
+        }
+    }
+
+    function continuarNivel() {
+        if (ultimoResultado && configuracion.alContinuar) {
+            configuracion.alContinuar(ultimoResultado);
+        }
+    }
+
+    botonReiniciar.addEventListener('click', reiniciarNivel);
+    botonJugarOtraVez.addEventListener('click', jugarOtraVez);
+    botonContinuar.addEventListener('click', continuarNivel);
 
     return { mostrar: mostrar, cerrar: cerrar };
 }());

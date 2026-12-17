@@ -17,6 +17,9 @@
                 <a href="contacto.html">Contacto</a>
                 <a href="https://github.com/LuceroCintia/memotest-daw-2026" target="_blank" rel="noopener noreferrer">Repositorio</a>
                 <a href="https://lucerocintia.github.io/memotest-daw-2026/">Publicación</a>
+                <button id="abrir-ranking" class="control-navegacion" type="button">Ranking</button>
+                <button id="alternar-tema" class="control-navegacion" type="button" aria-pressed="false">Modo oscuro</button>
+                <button id="alternar-sonidos" class="control-navegacion" type="button" aria-pressed="true">Sonidos: sí</button>
             </div>
         </nav>
     </header>
@@ -37,6 +40,13 @@
                 <label for="nombre">Nombre </label>
                 <input id="nombre" name="nombre" type="text" required minlength="3" autocomplete="name" aria-describedby="error-nombre">
                 <p id="error-nombre" class="error" aria-live="polite"></p>
+
+                <label for="modo">Modo de juego</label>
+                <select id="modo" name="modo" aria-describedby="ayuda-modo">
+                    <option value="clasico">Clásico · un nivel</option>
+                    <option value="progresivo">Progresivo · Fácil a Difícil</option>
+                </select>
+                <p id="ayuda-modo" class="ayuda-campo">En el modo progresivo el puntaje se acumula entre los tres niveles.</p>
 
                 <label for="nivel">Dificultad</label>
                 <select id="nivel" name="nivel" required aria-describedby="error-nivel">
@@ -69,8 +79,10 @@
                 <div><dt>Parejas encontradas</dt><dd id="parejas">0</dd></div>
                 <div><dt>Tiempo</dt><dd id="tiempo">00:00</dd></div>
                 <div><dt>Puntaje</dt><dd id="puntaje">0</dd></div>
+                <div><dt>Racha</dt><dd id="racha">0</dd></div>
             </dl>
             <p id="estado-turno" role="status">Elegí la primera carta.</p>
+            <p id="puntaje-detalle" class="puntaje-detalle"></p>
             <section id="resultado-final" class="resultado" aria-labelledby="titulo-resultado" hidden>
                 <h3 id="titulo-resultado" tabindex="-1">¡Encontraste todas las parejas!</h3>
                 <dl class="estadisticas">
@@ -81,13 +93,84 @@
                     <div><dt>Tiempo total</dt><dd id="resultado-tiempo"></dd></div>
                     <div><dt>Puntaje final</dt><dd id="resultado-puntaje"></dd></div>
                 </dl>
+                <section class="detalle-resultado" aria-labelledby="titulo-desglose">
+                    <h4 id="titulo-desglose">Cómo se formó el puntaje</h4>
+                    <dl class="desglose-puntaje">
+                        <div><dt>Parejas</dt><dd id="desglose-base"></dd></div>
+                        <div><dt>Rachas</dt><dd id="desglose-racha"></dd></div>
+                        <div><dt>Errores consecutivos</dt><dd id="desglose-errores"></dd></div>
+                        <div><dt>Tiempo</dt><dd id="desglose-tiempo"></dd></div>
+                        <div><dt>Finalización</dt><dd id="desglose-final"></dd></div>
+                        <div><dt>Rapidez</dt><dd id="desglose-rapidez"></dd></div>
+                        <div><dt>Eficiencia</dt><dd id="desglose-eficiencia"></dd></div>
+                    </dl>
+                </section>
+                <p id="mensaje-progreso" class="mensaje-progreso" role="status"></p>
+                <section id="resumen-progresivo" class="resumen-progresivo" aria-labelledby="titulo-resumen-progresivo" hidden>
+                    <h4 id="titulo-resumen-progresivo">Resumen del modo progresivo</h4>
+                    <div id="niveles-completados" class="niveles-completados"></div>
+                </section>
+                <button id="continuar-nivel" class="boton-secundario" type="button" hidden>Continuar al siguiente nivel</button>
                 <button id="jugar-otra-vez" class="boton-secundario" type="button">Jugar otra vez</button>
             </section>
             <ul id="tablero" class="tablero" aria-label="Cartas del tablero"></ul>
         </section>
     </main>
+    <section id="modal-ranking" class="modal" hidden>
+        <div id="dialogo-ranking" class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="titulo-ranking">
+            <header class="cabecera-modal">
+                <div>
+                    <p class="etiqueta-seccion">Historial local</p>
+                    <h2 id="titulo-ranking">Ranking de partidas</h2>
+                </div>
+                <button id="cerrar-ranking" class="boton-icono" type="button" aria-label="Cerrar ranking">×</button>
+            </header>
+            <div class="herramientas-ranking">
+                <label for="orden-ranking">Ordenar por</label>
+                <select id="orden-ranking">
+                    <option value="puntaje">Puntaje</option>
+                    <option value="fecha">Fecha</option>
+                    <option value="duracion">Duración</option>
+                    <option value="nivel">Nivel</option>
+                </select>
+            </div>
+            <p id="ranking-vacio" class="estado-vacio">Todavía no hay partidas guardadas.</p>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Puntaje</th>
+                            <th scope="col">Nivel</th>
+                            <th scope="col">Intentos</th>
+                            <th scope="col">Errores</th>
+                            <th scope="col">Duración</th>
+                            <th scope="col">Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-ranking"></tbody>
+                </table>
+            </div>
+            <div class="acciones-modal">
+                <button id="borrar-historial" class="boton-peligro" type="button">Borrar historial</button>
+            </div>
+            <div id="confirmar-borrado" class="confirmacion" role="group" aria-labelledby="texto-confirmacion" hidden>
+                <p id="texto-confirmacion">¿Querés borrar todas las partidas guardadas? Esta acción no se puede deshacer.</p>
+                <div>
+                    <button id="confirmar-borrar" class="boton-peligro" type="button">Sí, borrar</button>
+                    <button id="cancelar-borrar" class="boton-secundario" type="button">Cancelar</button>
+                </div>
+            </div>
+            <p id="estado-ranking" role="status"></p>
+        </div>
+    </section>
+    <script src="js/almacenamiento.js"></script>
+    <script src="js/preferencias.js"></script>
+    <script src="js/sonidos.js"></script>
     <script src="js/mazo.js"></script>
     <script src="js/partida.js"></script>
+    <script src="js/ranking.js"></script>
     <script src="js/tablero.js"></script>
     <script src="js/inicio.js"></script>
 </body>
