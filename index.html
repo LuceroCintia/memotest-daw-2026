@@ -36,17 +36,18 @@
             </header>
 
             <form id="formulario-inicio" class="formulario" aria-labelledby="titulo-formulario" novalidate>
-                <h2 id="titulo-formulario">Inciar partida</h2>
+                <h2 id="titulo-formulario">Iniciar partida</h2>
                 <label for="nombre">Nombre </label>
                 <input id="nombre" name="nombre" type="text" required minlength="3" autocomplete="name" aria-describedby="error-nombre">
                 <p id="error-nombre" class="error" aria-live="polite"></p>
 
                 <label for="modo">Modo de juego</label>
-                <select id="modo" name="modo" aria-describedby="ayuda-modo">
+                <select id="modo" name="modo" aria-describedby="ayuda-modo error-modo" required>
                     <option value="clasico">Clásico · un nivel</option>
                     <option value="progresivo">Progresivo · Fácil a Difícil</option>
                 </select>
                 <p id="ayuda-modo" class="ayuda-campo">En el modo progresivo el puntaje se acumula entre los tres niveles.</p>
+                <p id="error-modo" class="error" aria-live="polite"></p>
 
                 <label for="nivel">Dificultad</label>
                 <select id="nivel" name="nivel" required aria-describedby="error-nivel">

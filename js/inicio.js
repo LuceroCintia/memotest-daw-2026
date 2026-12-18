@@ -1,11 +1,12 @@
 'use strict';
 
-(function () {
+(function prepararInicio() {
     var formulario = document.getElementById('formulario-inicio');
     var nombre = document.getElementById('nombre');
     var modo = document.getElementById('modo');
     var nivel = document.getElementById('nivel');
     var errorNombre = document.getElementById('error-nombre');
+    var errorModo = document.getElementById('error-modo');
     var errorNivel = document.getElementById('error-nivel');
     var estado = document.getElementById('estado-inicio');
     var inicio = document.getElementById('inicio');
@@ -28,6 +29,7 @@
     function actualizarModo() {
         var progresivo = modo.value === 'progresivo';
 
+        mostrarError(modo, errorModo, '');
         nivel.disabled = progresivo;
         if (progresivo) {
             nivel.value = 'facil';
@@ -75,17 +77,22 @@
     function validarFormulario(evento) {
         var nombreJugador = nombre.value.trim();
         var esProgresivo = modo.value === 'progresivo';
-        var dificultad = esProgresivo ? MazoBanderas.obtenerNivel('facil') : MazoBanderas.obtenerNivel(nivel.value);
+        var esClasico = modo.value === 'clasico';
+        var modoValido = esClasico || esProgresivo;
+        var dificultad = esClasico ? MazoBanderas.obtenerNivel(nivel.value) : null;
         var nombreValido = nombreJugador.length >= 3;
 
         evento.preventDefault();
         estado.textContent = '';
         mostrarError(nombre, errorNombre, nombreValido ? '' : 'Ingresá un nombre de al menos 3 caracteres.');
-        mostrarError(nivel, errorNivel, dificultad ? '' : 'Elegí una dificultad.');
+        mostrarError(modo, errorModo, modoValido ? '' : 'Elegí un modo de juego válido.');
+        mostrarError(nivel, errorNivel, esClasico && !dificultad ? 'Elegí una dificultad.' : '');
 
         if (!nombreValido) {
             nombre.focus();
-        } else if (!dificultad) {
+        } else if (!modoValido) {
+            modo.focus();
+        } else if (esClasico && !dificultad) {
             nivel.focus();
         } else if (esProgresivo) {
             reiniciarSerie();
