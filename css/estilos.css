@@ -548,6 +548,20 @@ h3 {
     text-transform: uppercase;
 }
 
+.estadisticas > .estadistica-acumulada {
+    border-color: var(--lila-intenso);
+    background: var(--lila);
+}
+
+[data-tema="oscuro"] .estadisticas > .estadistica-acumulada {
+    border-color: var(--lila-intenso);
+    background: var(--lila);
+}
+
+.estadisticas > .estadistica-acumulada[hidden] {
+    display: none;
+}
+
 .estadisticas dd {
     margin: 0.1rem 0 0;
     color: var(--azul);

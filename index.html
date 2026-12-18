@@ -78,7 +78,8 @@
                 <div><dt>Errores</dt><dd id="errores">0</dd></div>
                 <div><dt>Parejas encontradas</dt><dd id="parejas">0</dd></div>
                 <div><dt>Tiempo</dt><dd id="tiempo">00:00</dd></div>
-                <div><dt>Puntaje</dt><dd id="puntaje">0</dd></div>
+                <div><dt>Puntaje del nivel</dt><dd id="puntaje">0</dd></div>
+                <div id="bloque-puntaje-acumulado" class="estadistica-acumulada" hidden><dt>Puntaje acumulado</dt><dd id="puntaje-acumulado">0</dd></div>
                 <div><dt>Racha</dt><dd id="racha">0</dd></div>
             </dl>
             <p id="estado-turno" role="status">Elegí la primera carta.</p>
@@ -91,7 +92,8 @@
                     <div><dt>Intentos</dt><dd id="resultado-intentos"></dd></div>
                     <div><dt>Errores</dt><dd id="resultado-errores"></dd></div>
                     <div><dt>Tiempo total</dt><dd id="resultado-tiempo"></dd></div>
-                    <div><dt>Puntaje final</dt><dd id="resultado-puntaje"></dd></div>
+                    <div><dt>Puntaje final del nivel</dt><dd id="resultado-puntaje"></dd></div>
+                    <div id="bloque-resultado-acumulado" class="estadistica-acumulada" hidden><dt>Puntaje acumulado</dt><dd id="resultado-acumulado"></dd></div>
                 </dl>
                 <section class="detalle-resultado" aria-labelledby="titulo-desglose">
                     <h4 id="titulo-desglose">Cómo se formó el puntaje</h4>
@@ -99,10 +101,12 @@
                         <div><dt>Parejas</dt><dd id="desglose-base"></dd></div>
                         <div><dt>Rachas</dt><dd id="desglose-racha"></dd></div>
                         <div><dt>Errores consecutivos</dt><dd id="desglose-errores"></dd></div>
-                        <div><dt>Tiempo</dt><dd id="desglose-tiempo"></dd></div>
+                        <div><dt>Tiempo (máx. 3600)</dt><dd id="desglose-tiempo"></dd></div>
                         <div><dt>Finalización</dt><dd id="desglose-final"></dd></div>
                         <div><dt>Rapidez</dt><dd id="desglose-rapidez"></dd></div>
                         <div><dt>Eficiencia</dt><dd id="desglose-eficiencia"></dd></div>
+                        <div><dt>Subtotal sin límite</dt><dd id="desglose-subtotal"></dd></div>
+                        <div><dt>Ajuste por límite (0 a 99999)</dt><dd id="desglose-limite"></dd></div>
                     </dl>
                 </section>
                 <p id="mensaje-progreso" class="mensaje-progreso" role="status"></p>
