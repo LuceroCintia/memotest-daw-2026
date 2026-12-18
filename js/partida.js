@@ -1,6 +1,6 @@
 'use strict';
 
-var PartidaBanderas = (function () {
+var PartidaBanderas = (function prepararPartidas() {
     function crear(cartas, jugador, nivel) {
         var indice;
 

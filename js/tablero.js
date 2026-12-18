@@ -1,6 +1,6 @@
 'use strict';
 
-var TableroBanderas = (function () {
+var TableroBanderas = (function prepararTablero() {
     var tablero = document.getElementById('tablero');
     var datosPartida = document.getElementById('datos-partida');
     var intentos = document.getElementById('intentos');

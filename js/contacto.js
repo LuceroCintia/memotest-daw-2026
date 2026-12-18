@@ -1,7 +1,6 @@
 'use strict';
 
-(function () {
-    // Configurar aquí el correo que recibirá las consultas del proyecto.
+(function prepararContacto() {
     var destinatarioContacto = 'cintia.lucero@alumnos.uai.edu.ar';
     var formulario = document.getElementById('formulario-contacto');
     var nombre = document.getElementById('nombre-contacto');

@@ -1,6 +1,6 @@
 'use strict';
 
-var AlmacenamientoBanderas = (function () {
+var AlmacenamientoBanderas = (function prepararAlmacenamiento() {
     var CLAVE_HISTORIAL = 'memotestBanderas.historial';
     var CLAVE_TEMA = 'memotestBanderas.tema';
     var CLAVE_SONIDOS = 'memotestBanderas.sonidos';
