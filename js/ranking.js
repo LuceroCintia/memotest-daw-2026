@@ -6,6 +6,7 @@ var RankingBanderas = (function crearRanking() {
     var dialogo = document.getElementById('dialogo-ranking');
     var botonCerrar = document.getElementById('cerrar-ranking');
     var ordenar = document.getElementById('orden-ranking');
+    var contenedorTabla = document.getElementById('tabla-ranking');
     var cuerpo = document.getElementById('cuerpo-ranking');
     var vacio = document.getElementById('ranking-vacio');
     var botonBorrar = document.getElementById('borrar-historial');
@@ -60,6 +61,11 @@ var RankingBanderas = (function crearRanking() {
         fila.appendChild(celda);
     }
 
+    function actualizarFocoTabla() {
+        contenedorTabla.tabIndex = !contenedorTabla.hidden &&
+            contenedorTabla.scrollWidth > contenedorTabla.clientWidth ? 0 : -1;
+    }
+
     function renderizar() {
         var registros = ordenarRegistros(AlmacenamientoBanderas.obtenerHistorial());
         var fragmento = document.createDocumentFragment();
@@ -85,10 +91,12 @@ var RankingBanderas = (function crearRanking() {
             fragmento.appendChild(fila);
         }
         cuerpo.appendChild(fragmento);
+        contenedorTabla.hidden = registros.length === 0;
+        actualizarFocoTabla();
     }
 
     function obtenerControles() {
-        var candidatos = dialogo.querySelectorAll('button, select');
+        var candidatos = dialogo.querySelectorAll('button, select, #tabla-ranking');
         var controles = [];
         var indice;
         var control;
@@ -112,6 +120,7 @@ var RankingBanderas = (function crearRanking() {
             return;
         }
 
+        actualizarFocoTabla();
         controles = obtenerControles();
         posicion = controles.indexOf(document.activeElement);
         if (!controles.length || posicion === -1 ||
@@ -130,6 +139,7 @@ var RankingBanderas = (function crearRanking() {
         confirmacion.hidden = true;
         estado.textContent = '';
         document.removeEventListener('keydown', manejarTeclado);
+        window.removeEventListener('resize', actualizarFocoTabla);
         if (focoAnterior) {
             focoAnterior.focus();
         }
@@ -139,6 +149,11 @@ var RankingBanderas = (function crearRanking() {
         if (evento.key === 'Escape') {
             evento.preventDefault();
             cerrar();
+        } else if (document.activeElement === contenedorTabla &&
+                contenedorTabla.scrollWidth > contenedorTabla.clientWidth &&
+                (evento.key === 'ArrowLeft' || evento.key === 'ArrowRight')) {
+            evento.preventDefault();
+            contenedorTabla.scrollLeft += evento.key === 'ArrowLeft' ? -48 : 48;
         } else {
             mantenerFoco(evento);
         }
@@ -148,10 +163,11 @@ var RankingBanderas = (function crearRanking() {
         focoAnterior = document.activeElement;
         confirmacion.hidden = true;
         estado.textContent = '';
-        renderizar();
         modal.hidden = false;
+        renderizar();
         document.body.classList.add('modal-abierto');
         document.addEventListener('keydown', manejarTeclado);
+        window.addEventListener('resize', actualizarFocoTabla);
         botonCerrar.focus();
     }
 

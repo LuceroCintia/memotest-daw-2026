@@ -74,6 +74,8 @@ Los registros dañados, incompletos o con valores fuera de los límites se desca
 
 Si el navegador rechaza la escritura, los resultados quedan en memoria hasta que cierres o recargues la página. Si rechaza el borrado, el ranking conserva el historial y muestra un aviso.
 
+Si la tabla no entra en el modal, usá Tab para enfocarla y las flechas izquierda y derecha para recorrer las columnas. Escape cierra el ranking.
+
 ## Tema, accesibilidad y sonidos
 
 Los controles **Modo oscuro** y **Sonidos** guardan su preferencia en LocalStorage y la restauran en visitas posteriores. La interfaz conserva foco visible, nombres accesibles y mensajes de estado. Las cartas seleccionadas, incorrectas y emparejadas se distinguen también con símbolos, texto y etiquetas accesibles, sin depender únicamente del color.

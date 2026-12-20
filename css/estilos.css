@@ -449,7 +449,8 @@ h3 {
 .partida button:focus-visible,
 .control-navegacion:focus-visible,
 .modal button:focus-visible,
-.modal select:focus-visible {
+.modal select:focus-visible,
+.tabla-contenedor:focus-visible {
     outline: 3px solid var(--rosa-intenso);
     outline-offset: 3px;
 }
