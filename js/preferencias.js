@@ -1,6 +1,6 @@
 'use strict';
 
-var PreferenciasBanderas = (function () {
+(function prepararPreferencias() {
     var botonTema = document.getElementById('alternar-tema');
     var tema = AlmacenamientoBanderas.obtenerTema();
 
@@ -22,6 +22,4 @@ var PreferenciasBanderas = (function () {
     if (botonTema) {
         botonTema.addEventListener('click', alternarTema);
     }
-
-    return { aplicarTema: aplicarTema };
 }());

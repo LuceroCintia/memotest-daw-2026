@@ -1,6 +1,7 @@
 :root {
     --azul: #21345f;
     --azul-intenso: #294f9b;
+    --texto-boton-relleno: #ffffff;
     --azul-suave: #dcecf5;
     --crema: #fffaf1;
     --crema-profundo: #f6eadb;
@@ -19,6 +20,7 @@
 [data-tema="oscuro"] {
     --azul: #eef2ff;
     --azul-intenso: #a8c4ff;
+    --texto-boton-relleno: #172035;
     --azul-suave: #273754;
     --crema: #191d30;
     --crema-profundo: #28283d;
@@ -395,7 +397,7 @@ h3 {
 .boton-secundario {
     border-color: var(--azul-intenso);
     background: var(--azul-intenso);
-    color: #ffffff;
+    color: var(--texto-boton-relleno);
     font-weight: 750;
     cursor: pointer;
     box-shadow: 0 0.45rem 0.9rem rgba(41, 79, 155, 0.16);
@@ -447,7 +449,8 @@ h3 {
 .partida button:focus-visible,
 .control-navegacion:focus-visible,
 .modal button:focus-visible,
-.modal select:focus-visible {
+.modal select:focus-visible,
+.tabla-contenedor:focus-visible {
     outline: 3px solid var(--rosa-intenso);
     outline-offset: 3px;
 }
@@ -503,7 +506,7 @@ h3 {
 
 .boton-secundario:hover {
     background: var(--azul-intenso);
-    color: #ffffff;
+    color: var(--texto-boton-relleno);
 }
 
 .estadisticas {
@@ -546,6 +549,20 @@ h3 {
     font-weight: 700;
     letter-spacing: 0.03em;
     text-transform: uppercase;
+}
+
+.estadisticas > .estadistica-acumulada {
+    border-color: var(--lila-intenso);
+    background: var(--lila);
+}
+
+[data-tema="oscuro"] .estadisticas > .estadistica-acumulada {
+    border-color: var(--lila-intenso);
+    background: var(--lila);
+}
+
+.estadisticas > .estadistica-acumulada[hidden] {
+    display: none;
 }
 
 .estadisticas dd {
@@ -824,6 +841,19 @@ h3 {
     box-shadow: 0 0 0 0.18rem rgba(87, 145, 156, 0.13);
     opacity: 0.82;
     transform: none;
+}
+
+[data-tema="oscuro"] .carta-seleccionada {
+    background: #3b3150;
+}
+
+[data-tema="oscuro"] .carta-incorrecta {
+    background: #4a2938;
+}
+
+[data-tema="oscuro"] .carta-emparejada {
+    background: #23424a;
+    opacity: 1;
 }
 
 .carta-emparejada::before {

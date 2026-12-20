@@ -1,12 +1,16 @@
 'use strict';
 
-var TableroBanderas = (function () {
+var TableroBanderas = (function prepararTablero() {
     var tablero = document.getElementById('tablero');
     var datosPartida = document.getElementById('datos-partida');
     var intentos = document.getElementById('intentos');
     var errores = document.getElementById('errores');
     var parejas = document.getElementById('parejas');
     var puntaje = document.getElementById('puntaje');
+    var bloqueAcumulado = document.getElementById('bloque-puntaje-acumulado');
+    var acumuladoVisible = document.getElementById('puntaje-acumulado');
+    var bloqueResultadoAcumulado = document.getElementById('bloque-resultado-acumulado');
+    var resultadoAcumulado = document.getElementById('resultado-acumulado');
     var racha = document.getElementById('racha');
     var tiempo = document.getElementById('tiempo');
     var estadoTurno = document.getElementById('estado-turno');
@@ -35,7 +39,9 @@ var TableroBanderas = (function () {
         penalizacionTiempo: document.getElementById('desglose-tiempo'),
         bonusFinal: document.getElementById('desglose-final'),
         bonusRapidez: document.getElementById('desglose-rapidez'),
-        bonusEficiencia: document.getElementById('desglose-eficiencia')
+        bonusEficiencia: document.getElementById('desglose-eficiencia'),
+        subtotal: document.getElementById('desglose-subtotal'),
+        ajusteLimite: document.getElementById('desglose-limite')
     };
     var partida = null;
     var configuracion = null;
@@ -65,14 +71,25 @@ var TableroBanderas = (function () {
     function actualizarTiempoYPuntaje() {
         var segundos = PartidaBanderas.obtenerSegundos(partida, Date.now());
         var desglose = PartidaBanderas.obtenerDesglose(partida, segundos);
-        var total = puntajeAcumulado() + desglose.total;
+        var previo = puntajeAcumulado();
+        var total = previo + desglose.total;
 
         tiempo.textContent = formatearTiempo(segundos);
-        puntaje.textContent = total;
+        puntaje.textContent = desglose.total;
+        acumuladoVisible.textContent = total;
         detallePuntaje.textContent = 'Parejas ' + desglose.base + ' + rachas ' + desglose.bonusRacha +
-            ' − errores ' + desglose.penalizacionErrores + ' − tiempo ' + desglose.penalizacionTiempo +
-            (puntajeAcumulado() ? ' + acumulado ' + puntajeAcumulado() : '') + ' = ' + total;
+            ' + finalización ' + desglose.bonusFinal + ' + rapidez ' + desglose.bonusRapidez +
+            ' + eficiencia ' + desglose.bonusEficiencia + ' − errores ' + desglose.penalizacionErrores +
+            ' − tiempo ' + desglose.penalizacionTiempo + ' (máx. 3600) = ' + desglose.subtotal +
+            '. Ajuste por límite (0 a 99999): ' + formatearAjuste(desglose.ajusteLimite) +
+            '. Puntaje del nivel: ' + desglose.total + '.' +
+            (configuracion.modo === 'progresivo' ?
+                ' Niveles anteriores ' + previo + ' + nivel actual ' + desglose.total + ' = ' + total + '.' : '');
         return { segundos: segundos, desglose: desglose, total: total };
+    }
+
+    function formatearAjuste(puntos) {
+        return puntos < 0 ? '−' + Math.abs(puntos) : '+' + puntos;
     }
 
     function detenerReloj() {
@@ -90,6 +107,8 @@ var TableroBanderas = (function () {
         resumenDesglose.bonusFinal.textContent = '+' + desglose.bonusFinal;
         resumenDesglose.bonusRapidez.textContent = '+' + desglose.bonusRapidez;
         resumenDesglose.bonusEficiencia.textContent = '+' + desglose.bonusEficiencia;
+        resumenDesglose.subtotal.textContent = desglose.subtotal;
+        resumenDesglose.ajusteLimite.textContent = formatearAjuste(desglose.ajusteLimite);
     }
 
     function crearResumenNivel(resultado) {
@@ -122,7 +141,7 @@ var TableroBanderas = (function () {
         }
         nivelesCompletados.appendChild(fragmento);
         resumenProgresivo.hidden = false;
-        RankingBanderas.registrar({
+        registrarResultado({
             nombre: partida.jugador,
             puntaje: ultimoResultado.puntajeTotal,
             nivel: 'Progresivo',
@@ -131,6 +150,14 @@ var TableroBanderas = (function () {
             fecha: new Date().toISOString(),
             duracion: duracionTotal
         });
+    }
+
+    function registrarResultado(registro) {
+        var aviso = RankingBanderas.registrar(registro);
+
+        if (aviso) {
+            estadoTurno.textContent += ' ' + aviso;
+        }
     }
 
     function mostrarResultado() {
@@ -145,16 +172,15 @@ var TableroBanderas = (function () {
             errores: partida.errores,
             duracion: actualizacion.segundos,
             puntajeNivel: actualizacion.desglose.total,
-            puntajeTotal: actualizacion.total,
-            rachaMaxima: partida.rachaMaxima,
-            desglose: actualizacion.desglose
+            puntajeTotal: actualizacion.total
         };
         resumen.jugador.textContent = partida.jugador;
         resumen.nivel.textContent = partida.nivel.nombre;
         resumen.intentos.textContent = partida.intentos;
         resumen.errores.textContent = partida.errores;
         resumen.tiempo.textContent = formatearTiempo(actualizacion.segundos);
-        resumen.puntaje.textContent = actualizacion.total;
+        resumen.puntaje.textContent = actualizacion.desglose.total;
+        resultadoAcumulado.textContent = actualizacion.total;
         mostrarDesglose(actualizacion.desglose);
         estadoTurno.textContent = 'Encontraste todas las parejas.';
         botonReiniciar.hidden = true;
@@ -176,7 +202,7 @@ var TableroBanderas = (function () {
             }
         } else {
             botonJugarOtraVez.textContent = 'Jugar otra vez';
-            RankingBanderas.registrar({
+            registrarResultado({
                 nombre: partida.jugador,
                 puntaje: ultimoResultado.puntajeTotal,
                 nivel: partida.nivel.nombre,
@@ -334,6 +360,8 @@ var TableroBanderas = (function () {
         configuracion = opciones || { modo: 'clasico' };
         configuracion.puntajeAcumulado = configuracion.puntajeAcumulado || 0;
         configuracion.resultadosPrevios = configuracion.resultadosPrevios || [];
+        bloqueAcumulado.hidden = configuracion.modo !== 'progresivo';
+        bloqueResultadoAcumulado.hidden = bloqueAcumulado.hidden;
         partida = PartidaBanderas.crear(cartas, jugador, nivel);
 
         for (indice = 0; indice < cartas.length; indice += 1) {

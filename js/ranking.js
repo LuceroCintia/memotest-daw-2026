@@ -1,11 +1,12 @@
 'use strict';
 
-var RankingBanderas = (function () {
+var RankingBanderas = (function crearRanking() {
     var botonAbrir = document.getElementById('abrir-ranking');
     var modal = document.getElementById('modal-ranking');
     var dialogo = document.getElementById('dialogo-ranking');
     var botonCerrar = document.getElementById('cerrar-ranking');
     var ordenar = document.getElementById('orden-ranking');
+    var contenedorTabla = document.getElementById('tabla-ranking');
     var cuerpo = document.getElementById('cuerpo-ranking');
     var vacio = document.getElementById('ranking-vacio');
     var botonBorrar = document.getElementById('borrar-historial');
@@ -38,7 +39,7 @@ var RankingBanderas = (function () {
     function ordenarRegistros(registros) {
         var criterio = ordenar.value;
 
-        registros.sort(function (a, b) {
+        registros.sort(function compararRegistros(a, b) {
             if (criterio === 'fecha') {
                 return new Date(b.fecha).getTime() - new Date(a.fecha).getTime();
             }
@@ -58,6 +59,11 @@ var RankingBanderas = (function () {
 
         celda.textContent = texto;
         fila.appendChild(celda);
+    }
+
+    function actualizarFocoTabla() {
+        contenedorTabla.tabIndex = !contenedorTabla.hidden &&
+            contenedorTabla.scrollWidth > contenedorTabla.clientWidth ? 0 : -1;
     }
 
     function renderizar() {
@@ -85,30 +91,45 @@ var RankingBanderas = (function () {
             fragmento.appendChild(fila);
         }
         cuerpo.appendChild(fragmento);
+        contenedorTabla.hidden = registros.length === 0;
+        actualizarFocoTabla();
     }
 
     function obtenerControles() {
-        return dialogo.querySelectorAll('button:not([disabled]), select:not([disabled])');
+        var candidatos = dialogo.querySelectorAll('button, select, #tabla-ranking');
+        var controles = [];
+        var indice;
+        var control;
+
+        for (indice = 0; indice < candidatos.length; indice += 1) {
+            control = candidatos[indice];
+            if (!control.disabled && control.tabIndex >= 0 && control.getClientRects().length &&
+                    window.getComputedStyle(control).visibility === 'visible') {
+                controles.push(control);
+            }
+        }
+        return controles;
     }
 
     function mantenerFoco(evento) {
         var controles;
-        var primero;
-        var ultimo;
+        var posicion;
+        var destino;
 
         if (evento.key !== 'Tab') {
             return;
         }
 
+        actualizarFocoTabla();
         controles = obtenerControles();
-        primero = controles[0];
-        ultimo = controles[controles.length - 1];
-        if (evento.shiftKey && document.activeElement === primero) {
+        posicion = controles.indexOf(document.activeElement);
+        if (!controles.length || posicion === -1 ||
+                (evento.shiftKey ? posicion === 0 : posicion === controles.length - 1)) {
             evento.preventDefault();
-            ultimo.focus();
-        } else if (!evento.shiftKey && document.activeElement === ultimo) {
-            evento.preventDefault();
-            primero.focus();
+            destino = evento.shiftKey ? controles[controles.length - 1] : controles[0];
+            if (destino) {
+                destino.focus();
+            }
         }
     }
 
@@ -118,6 +139,7 @@ var RankingBanderas = (function () {
         confirmacion.hidden = true;
         estado.textContent = '';
         document.removeEventListener('keydown', manejarTeclado);
+        window.removeEventListener('resize', actualizarFocoTabla);
         if (focoAnterior) {
             focoAnterior.focus();
         }
@@ -125,7 +147,13 @@ var RankingBanderas = (function () {
 
     function manejarTeclado(evento) {
         if (evento.key === 'Escape') {
+            evento.preventDefault();
             cerrar();
+        } else if (document.activeElement === contenedorTabla &&
+                contenedorTabla.scrollWidth > contenedorTabla.clientWidth &&
+                (evento.key === 'ArrowLeft' || evento.key === 'ArrowRight')) {
+            evento.preventDefault();
+            contenedorTabla.scrollLeft += evento.key === 'ArrowLeft' ? -48 : 48;
         } else {
             mantenerFoco(evento);
         }
@@ -135,16 +163,17 @@ var RankingBanderas = (function () {
         focoAnterior = document.activeElement;
         confirmacion.hidden = true;
         estado.textContent = '';
-        renderizar();
         modal.hidden = false;
+        renderizar();
         document.body.classList.add('modal-abierto');
         document.addEventListener('keydown', manejarTeclado);
+        window.addEventListener('resize', actualizarFocoTabla);
         botonCerrar.focus();
     }
 
     function pedirConfirmacion() {
         confirmacion.hidden = false;
-        botonConfirmar.focus();
+        botonCancelar.focus();
     }
 
     function cancelarBorrado() {
@@ -153,20 +182,30 @@ var RankingBanderas = (function () {
     }
 
     function borrar() {
-        AlmacenamientoBanderas.borrarHistorial();
+        var eliminado = AlmacenamientoBanderas.borrarHistorial();
+
         confirmacion.hidden = true;
-        estado.textContent = 'El historial fue eliminado.';
+        estado.textContent = eliminado ? 'El historial fue eliminado.' :
+            'No se pudo borrar el historial del navegador. Las partidas siguen en el ranking.';
         renderizar();
         botonCerrar.focus();
     }
 
     function registrar(registro) {
         var guardado = AlmacenamientoBanderas.guardarPartida(registro);
+        var aviso = '';
+
+        if (guardado === 'sesion') {
+            aviso = 'El navegador no pudo guardar el resultado. Queda en el ranking hasta cerrar o recargar esta página.';
+        } else if (guardado === 'invalido') {
+            aviso = 'El resultado no se agregó al ranking porque sus datos no son válidos.';
+        }
 
         if (!modal.hidden) {
             renderizar();
+            estado.textContent = aviso;
         }
-        return guardado;
+        return aviso;
     }
 
     botonAbrir.addEventListener('click', abrir);
@@ -177,7 +216,6 @@ var RankingBanderas = (function () {
     botonConfirmar.addEventListener('click', borrar);
 
     return {
-        registrar: registrar,
-        abrir: abrir
+        registrar: registrar
     };
 }());

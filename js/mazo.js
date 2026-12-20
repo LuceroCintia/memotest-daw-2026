@@ -1,6 +1,6 @@
 'use strict';
 
-var MazoBanderas = (function () {
+var MazoBanderas = (function prepararMazos() {
     var niveles = {
         facil: { nombre: 'Fácil', filas: 4, columnas: 4, penalizacion: 10 },
         medio: { nombre: 'Medio', filas: 4, columnas: 5, penalizacion: 20 },

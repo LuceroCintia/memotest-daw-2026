@@ -1,6 +1,6 @@
 'use strict';
 
-var PartidaBanderas = (function () {
+var PartidaBanderas = (function prepararPartidas() {
     function crear(cartas, jugador, nivel) {
         var indice;
 
@@ -17,7 +17,6 @@ var PartidaBanderas = (function () {
             errores: 0,
             parejas: 0,
             rachaAciertos: 0,
-            rachaMaxima: 0,
             erroresConsecutivos: 0,
             bonusRacha: 0,
             penalizacionErrores: 0,
@@ -46,8 +45,9 @@ var PartidaBanderas = (function () {
         var bonusEficiencia = finalizada ? Math.max(0, Math.min(250, 250 - intentosExtra * 25)) : 0;
         var base = partida.parejas * 100;
         var penalizacionTiempo = Math.min(3600, Math.max(0, segundos));
-        var total = base + partida.bonusRacha + bonusFinal + bonusRapidez + bonusEficiencia -
-            partida.penalizacionErrores - penalizacionTiempo;
+        var subtotal = Math.round(base + partida.bonusRacha + bonusFinal + bonusRapidez + bonusEficiencia -
+            partida.penalizacionErrores - penalizacionTiempo);
+        var total = Math.max(0, Math.min(99999, subtotal));
 
         return {
             base: base,
@@ -57,12 +57,10 @@ var PartidaBanderas = (function () {
             bonusFinal: bonusFinal,
             bonusRapidez: bonusRapidez,
             bonusEficiencia: bonusEficiencia,
-            total: Math.max(0, Math.min(99999, Math.round(total)))
+            subtotal: subtotal,
+            ajusteLimite: total - subtotal,
+            total: total
         };
-    }
-
-    function calcularPuntaje(partida, segundos) {
-        return obtenerDesglose(partida, segundos).total;
     }
 
     function seleccionar(partida, indice, ahora) {
@@ -93,7 +91,6 @@ var PartidaBanderas = (function () {
             carta.estado = 'emparejada';
             partida.parejas += 1;
             partida.rachaAciertos += 1;
-            partida.rachaMaxima = Math.max(partida.rachaMaxima, partida.rachaAciertos);
             partida.erroresConsecutivos = 0;
             partida.bonusRacha += Math.min(100, partida.rachaAciertos * 20);
             partida.seleccionadas = [];
@@ -126,7 +123,6 @@ var PartidaBanderas = (function () {
         crear: crear,
         obtenerSegundos: obtenerSegundos,
         obtenerDesglose: obtenerDesglose,
-        calcularPuntaje: calcularPuntaje,
         seleccionar: seleccionar,
         ocultarError: ocultarError
     };
