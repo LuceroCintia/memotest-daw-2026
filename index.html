@@ -18,6 +18,7 @@
                 <a href="https://github.com/LuceroCintia/memotest-daw-2026" target="_blank" rel="noopener noreferrer">Repositorio</a>
                 <a href="https://lucerocintia.github.io/memotest-daw-2026/">Publicación</a>
                 <button id="abrir-ranking" class="control-navegacion" type="button">Ranking</button>
+                <button id="abrir-ayuda" class="control-navegacion" type="button">Cómo jugar</button>
                 <button id="alternar-tema" class="control-navegacion" type="button" aria-pressed="false">Modo oscuro</button>
                 <button id="alternar-sonidos" class="control-navegacion" type="button" aria-pressed="true">Sonidos: sí</button>
             </div>
@@ -178,12 +179,36 @@
             <p id="estado-ranking" role="status"></p>
         </div>
     </section>
+    <section id="modal-ayuda" class="modal" hidden>
+        <div id="dialogo-ayuda" class="modal-contenido modal-ayuda" role="dialog" aria-modal="true" aria-labelledby="titulo-ayuda" tabindex="0">
+            <header class="cabecera-modal">
+                <h2 id="titulo-ayuda">Cómo jugar</h2>
+                <button id="cerrar-ayuda" class="boton-icono" type="button" aria-label="Cerrar ayuda">×</button>
+            </header>
+            <h3>Reglas y dificultades</h3>
+            <p>Destapá dos cartas por turno. Si coinciden, quedan descubiertas. Si son distintas, se ocultan después de 850 ms y no podés elegir otra carta durante la espera. El reloj empieza con la primera selección y se detiene cuando encontrás la última pareja.</p>
+            <p>En Clásico elegís un tablero: Fácil (4 × 4), Medio (4 × 5) o Difícil (6 × 6). En Progresivo empezás en Fácil, continuás a Medio y terminás en Difícil. El total acumulado suma el puntaje final de los niveles.</p>
+            <h3>Cómo se calcula el puntaje</h3>
+            <ul>
+                <li><strong>Parejas:</strong> 100 puntos por cada pareja encontrada.</li>
+                <li><strong>Rachas:</strong> cada acierto consecutivo suma 20 × la longitud de la racha, hasta 100 por acierto. Un error corta la racha.</li>
+                <li><strong>Errores:</strong> cada error resta 10 en Fácil, 20 en Medio o 30 en Difícil, multiplicado por la cantidad de errores consecutivos. Un acierto reinicia esa cuenta.</li>
+                <li><strong>Tiempo:</strong> se resta 1 punto por segundo, hasta 3600 puntos.</li>
+                <li><strong>Finalización:</strong> al encontrar la última pareja se suman 300 puntos.</li>
+                <li><strong>Rapidez:</strong> al terminar se suman (12 × parejas del tablero − segundos) × 2 puntos, entre 0 y 300.</li>
+                <li><strong>Eficiencia:</strong> al terminar se suman 250 − 25 × intentos extra, entre 0 y 250. Los intentos extra son los que superan la cantidad de parejas.</li>
+            </ul>
+            <p>El puntaje de cada nivel se redondea a un entero y se limita al rango de 0 a 99999.</p>
+        </div>
+    </section>
     <script src="js/almacenamiento.js"></script>
     <script src="js/preferencias.js"></script>
     <script src="js/sonidos.js"></script>
     <script src="js/mazo.js"></script>
     <script src="js/partida.js"></script>
+    <script src="js/dialogos.js"></script>
     <script src="js/ranking.js"></script>
+    <script src="js/ayuda.js"></script>
     <script src="js/tablero.js"></script>
     <script src="js/inicio.js"></script>
 </body>

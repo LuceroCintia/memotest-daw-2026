@@ -15,7 +15,6 @@ var RankingBanderas = (function crearRanking() {
     var botonConfirmar = document.getElementById('confirmar-borrar');
     var botonCancelar = document.getElementById('cancelar-borrar');
     var estado = document.getElementById('estado-ranking');
-    var focoAnterior = null;
     var historial = [];
 
     function formatearDuracion(segundos) {
@@ -107,80 +106,23 @@ var RankingBanderas = (function crearRanking() {
         renderizar();
     }
 
-    function obtenerControles() {
-        var candidatos = dialogo.querySelectorAll('button, select, #tabla-ranking');
-        var controles = [];
-        var indice;
-        var control;
-
-        for (indice = 0; indice < candidatos.length; indice += 1) {
-            control = candidatos[indice];
-            if (!control.disabled && control.tabIndex >= 0 && control.getClientRects().length &&
-                    window.getComputedStyle(control).visibility === 'visible') {
-                controles.push(control);
-            }
-        }
-        return controles;
-    }
-
-    function mantenerFoco(evento) {
-        var controles;
-        var posicion;
-        var destino;
-
-        if (evento.key !== 'Tab') {
-            return;
-        }
-
-        actualizarFocoTabla();
-        controles = obtenerControles();
-        posicion = controles.indexOf(document.activeElement);
-        if (!controles.length || posicion === -1 ||
-                (evento.shiftKey ? posicion === 0 : posicion === controles.length - 1)) {
-            evento.preventDefault();
-            destino = evento.shiftKey ? controles[controles.length - 1] : controles[0];
-            if (destino) {
-                destino.focus();
-            }
-        }
-    }
-
-    function cerrar() {
-        modal.hidden = true;
-        document.body.classList.remove('modal-abierto');
+    function limpiarRanking() {
         confirmacion.hidden = true;
         estado.textContent = '';
-        document.removeEventListener('keydown', manejarTeclado);
         window.removeEventListener('resize', actualizarFocoTabla);
-        if (focoAnterior) {
-            focoAnterior.focus();
-        }
     }
 
-    function manejarTeclado(evento) {
-        if (evento.key === 'Escape') {
-            evento.preventDefault();
-            cerrar();
-        } else if (document.activeElement === contenedorTabla &&
-                contenedorTabla.scrollWidth > contenedorTabla.clientWidth &&
+    function desplazarTabla(evento) {
+        if (contenedorTabla.scrollWidth > contenedorTabla.clientWidth &&
                 (evento.key === 'ArrowLeft' || evento.key === 'ArrowRight')) {
             evento.preventDefault();
             contenedorTabla.scrollLeft += evento.key === 'ArrowLeft' ? -48 : 48;
-        } else {
-            mantenerFoco(evento);
         }
     }
 
-    function abrir() {
-        focoAnterior = document.activeElement;
-        confirmacion.hidden = true;
-        estado.textContent = '';
-        modal.hidden = false;
+    function prepararRanking() {
         recargarHistorial();
-        document.body.classList.add('modal-abierto');
-        document.addEventListener('keydown', manejarTeclado);
         window.addEventListener('resize', actualizarFocoTabla);
-        botonCerrar.focus();
     }
 
     function pedirConfirmacion() {
@@ -220,8 +162,12 @@ var RankingBanderas = (function crearRanking() {
         return aviso;
     }
 
-    botonAbrir.addEventListener('click', abrir);
-    botonCerrar.addEventListener('click', cerrar);
+    DialogosBanderas.registrar(modal, dialogo, botonAbrir, botonCerrar, {
+        alAbrir: prepararRanking,
+        alCerrar: limpiarRanking,
+        antesDeTab: actualizarFocoTabla
+    });
+    contenedorTabla.addEventListener('keydown', desplazarTabla);
     filtro.addEventListener('change', renderizar);
     ordenar.addEventListener('change', renderizar);
     botonBorrar.addEventListener('click', pedirConfirmacion);
