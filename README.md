@@ -17,7 +17,7 @@ Proyecto final de Desarrollo y Arquitecturas Web. El juego propone encontrar par
 - Control de turnos para impedir seleccionar más de dos cartas, repetir una carta o elegir una pareja ya encontrada.
 - Contadores de intentos, errores, parejas, tiempo, puntaje y racha actual.
 - Puntaje avanzado con rachas, penalizaciones progresivas, bonus de rapidez y eficiencia.
-- Desglose comprensible del puntaje durante la partida y en el resultado final.
+- Puntaje visible durante la partida y desglose de sus componentes en el resultado final.
 - Ranking persistente en LocalStorage con nombre, puntaje, nivel, intentos, errores, fecha, hora y duración.
 - Ordenamiento del ranking por puntaje, fecha, duración o nivel, y borrado mediante confirmación dentro de la interfaz.
 - Filtro del ranking por nivel clásico o modo progresivo, combinable con cualquiera de los cuatro órdenes.

@@ -54,7 +54,6 @@
                 mensajeIngresado.replace(/\r\n|\r|\n/g, '\r\n');
             direccion = 'mailto:' + encodeURIComponent(destinatarioContacto).replace('%40', '@') +
                 '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(contenido);
-            estado.textContent = 'Borrador preparado. Revisalo y envialo desde tu aplicación de correo.';
             window.location.href = direccion;
         }
     }
