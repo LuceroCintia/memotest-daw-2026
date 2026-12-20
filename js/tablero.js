@@ -141,7 +141,7 @@ var TableroBanderas = (function prepararTablero() {
         }
         nivelesCompletados.appendChild(fragmento);
         resumenProgresivo.hidden = false;
-        RankingBanderas.registrar({
+        registrarResultado({
             nombre: partida.jugador,
             puntaje: ultimoResultado.puntajeTotal,
             nivel: 'Progresivo',
@@ -150,6 +150,14 @@ var TableroBanderas = (function prepararTablero() {
             fecha: new Date().toISOString(),
             duracion: duracionTotal
         });
+    }
+
+    function registrarResultado(registro) {
+        var aviso = RankingBanderas.registrar(registro);
+
+        if (aviso) {
+            estadoTurno.textContent += ' ' + aviso;
+        }
     }
 
     function mostrarResultado() {
@@ -194,7 +202,7 @@ var TableroBanderas = (function prepararTablero() {
             }
         } else {
             botonJugarOtraVez.textContent = 'Jugar otra vez';
-            RankingBanderas.registrar({
+            registrarResultado({
                 nombre: partida.jugador,
                 puntaje: ultimoResultado.puntajeTotal,
                 nivel: partida.nivel.nombre,

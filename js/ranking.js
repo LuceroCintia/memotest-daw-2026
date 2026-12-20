@@ -166,20 +166,30 @@ var RankingBanderas = (function crearRanking() {
     }
 
     function borrar() {
-        AlmacenamientoBanderas.borrarHistorial();
+        var eliminado = AlmacenamientoBanderas.borrarHistorial();
+
         confirmacion.hidden = true;
-        estado.textContent = 'El historial fue eliminado.';
+        estado.textContent = eliminado ? 'El historial fue eliminado.' :
+            'No se pudo borrar el historial del navegador. Las partidas siguen en el ranking.';
         renderizar();
         botonCerrar.focus();
     }
 
     function registrar(registro) {
         var guardado = AlmacenamientoBanderas.guardarPartida(registro);
+        var aviso = '';
+
+        if (guardado === 'sesion') {
+            aviso = 'El navegador no pudo guardar el resultado. Queda en el ranking hasta cerrar o recargar esta página.';
+        } else if (guardado === 'invalido') {
+            aviso = 'El resultado no se agregó al ranking porque sus datos no son válidos.';
+        }
 
         if (!modal.hidden) {
             renderizar();
+            estado.textContent = aviso;
         }
-        return guardado;
+        return aviso;
     }
 
     botonAbrir.addEventListener('click', abrir);

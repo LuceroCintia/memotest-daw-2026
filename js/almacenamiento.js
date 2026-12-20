@@ -7,19 +7,28 @@ var AlmacenamientoBanderas = (function prepararAlmacenamiento() {
     var memoria = {};
 
     function leer(clave) {
+        var copia = memoria[clave];
+        var valor;
+
+        if (copia && copia.pendiente) {
+            return copia.valor;
+        }
         try {
-            return window.localStorage.getItem(clave);
+            valor = window.localStorage.getItem(clave);
+            memoria[clave] = { valor: valor, pendiente: false };
+            return valor;
         } catch (error) {
-            return Object.prototype.hasOwnProperty.call(memoria, clave) ? memoria[clave] : null;
+            return copia ? copia.valor : null;
         }
     }
 
     function escribir(clave, valor) {
         try {
             window.localStorage.setItem(clave, valor);
+            memoria[clave] = { valor: valor, pendiente: false };
             return true;
         } catch (error) {
-            memoria[clave] = valor;
+            memoria[clave] = { valor: valor, pendiente: true };
             return false;
         }
     }
@@ -27,8 +36,10 @@ var AlmacenamientoBanderas = (function prepararAlmacenamiento() {
     function quitar(clave) {
         try {
             window.localStorage.removeItem(clave);
-        } catch (error) {
             delete memoria[clave];
+            return true;
+        } catch (error) {
+            return false;
         }
     }
 
@@ -45,7 +56,7 @@ var AlmacenamientoBanderas = (function prepararAlmacenamiento() {
                 niveles.indexOf(registro.nivel) === -1 ||
                 !numeroValido(registro.puntaje, 99999) ||
                 !numeroValido(registro.intentos, 9999) ||
-                !numeroValido(registro.errores, 9999) ||
+                !numeroValido(registro.errores, registro.intentos) ||
                 !numeroValido(registro.duracion, 86400) ||
                 typeof registro.fecha !== 'string') {
             return null;
@@ -109,7 +120,7 @@ var AlmacenamientoBanderas = (function prepararAlmacenamiento() {
         var historial;
 
         if (!normalizado) {
-            return false;
+            return 'invalido';
         }
 
         historial = obtenerHistorial();
@@ -117,12 +128,11 @@ var AlmacenamientoBanderas = (function prepararAlmacenamiento() {
         if (historial.length > 100) {
             historial = historial.slice(historial.length - 100);
         }
-        escribir(CLAVE_HISTORIAL, JSON.stringify(historial));
-        return true;
+        return escribir(CLAVE_HISTORIAL, JSON.stringify(historial)) ? 'persistente' : 'sesion';
     }
 
     function borrarHistorial() {
-        quitar(CLAVE_HISTORIAL);
+        return quitar(CLAVE_HISTORIAL);
     }
 
     function obtenerTema() {
