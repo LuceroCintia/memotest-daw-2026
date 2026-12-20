@@ -5,6 +5,7 @@ var RankingBanderas = (function crearRanking() {
     var modal = document.getElementById('modal-ranking');
     var dialogo = document.getElementById('dialogo-ranking');
     var botonCerrar = document.getElementById('cerrar-ranking');
+    var filtro = document.getElementById('filtro-ranking');
     var ordenar = document.getElementById('orden-ranking');
     var contenedorTabla = document.getElementById('tabla-ranking');
     var cuerpo = document.getElementById('cuerpo-ranking');
@@ -14,7 +15,7 @@ var RankingBanderas = (function crearRanking() {
     var botonConfirmar = document.getElementById('confirmar-borrar');
     var botonCancelar = document.getElementById('cancelar-borrar');
     var estado = document.getElementById('estado-ranking');
-    var focoAnterior = null;
+    var historial = [];
 
     function formatearDuracion(segundos) {
         var minutos = Math.floor(segundos / 60);
@@ -67,7 +68,10 @@ var RankingBanderas = (function crearRanking() {
     }
 
     function renderizar() {
-        var registros = ordenarRegistros(AlmacenamientoBanderas.obtenerHistorial());
+        var seleccion = filtro.value;
+        var registros = ordenarRegistros(historial.filter(function coincideFiltro(registro) {
+            return seleccion === '' || registro.nivel === seleccion;
+        }));
         var fragmento = document.createDocumentFragment();
         var indice;
         var fila;
@@ -75,7 +79,9 @@ var RankingBanderas = (function crearRanking() {
 
         cuerpo.textContent = '';
         vacio.hidden = registros.length > 0;
-        botonBorrar.disabled = registros.length === 0;
+        vacio.textContent = historial.length ? 'No hay partidas para el nivel o modo seleccionado.' :
+            'Todavía no hay partidas guardadas.';
+        botonBorrar.disabled = historial.length === 0;
 
         for (indice = 0; indice < registros.length; indice += 1) {
             registro = registros[indice];
@@ -95,80 +101,28 @@ var RankingBanderas = (function crearRanking() {
         actualizarFocoTabla();
     }
 
-    function obtenerControles() {
-        var candidatos = dialogo.querySelectorAll('button, select, #tabla-ranking');
-        var controles = [];
-        var indice;
-        var control;
-
-        for (indice = 0; indice < candidatos.length; indice += 1) {
-            control = candidatos[indice];
-            if (!control.disabled && control.tabIndex >= 0 && control.getClientRects().length &&
-                    window.getComputedStyle(control).visibility === 'visible') {
-                controles.push(control);
-            }
-        }
-        return controles;
+    function recargarHistorial() {
+        historial = AlmacenamientoBanderas.obtenerHistorial();
+        renderizar();
     }
 
-    function mantenerFoco(evento) {
-        var controles;
-        var posicion;
-        var destino;
-
-        if (evento.key !== 'Tab') {
-            return;
-        }
-
-        actualizarFocoTabla();
-        controles = obtenerControles();
-        posicion = controles.indexOf(document.activeElement);
-        if (!controles.length || posicion === -1 ||
-                (evento.shiftKey ? posicion === 0 : posicion === controles.length - 1)) {
-            evento.preventDefault();
-            destino = evento.shiftKey ? controles[controles.length - 1] : controles[0];
-            if (destino) {
-                destino.focus();
-            }
-        }
-    }
-
-    function cerrar() {
-        modal.hidden = true;
-        document.body.classList.remove('modal-abierto');
+    function limpiarRanking() {
         confirmacion.hidden = true;
         estado.textContent = '';
-        document.removeEventListener('keydown', manejarTeclado);
         window.removeEventListener('resize', actualizarFocoTabla);
-        if (focoAnterior) {
-            focoAnterior.focus();
-        }
     }
 
-    function manejarTeclado(evento) {
-        if (evento.key === 'Escape') {
-            evento.preventDefault();
-            cerrar();
-        } else if (document.activeElement === contenedorTabla &&
-                contenedorTabla.scrollWidth > contenedorTabla.clientWidth &&
+    function desplazarTabla(evento) {
+        if (contenedorTabla.scrollWidth > contenedorTabla.clientWidth &&
                 (evento.key === 'ArrowLeft' || evento.key === 'ArrowRight')) {
             evento.preventDefault();
             contenedorTabla.scrollLeft += evento.key === 'ArrowLeft' ? -48 : 48;
-        } else {
-            mantenerFoco(evento);
         }
     }
 
-    function abrir() {
-        focoAnterior = document.activeElement;
-        confirmacion.hidden = true;
-        estado.textContent = '';
-        modal.hidden = false;
-        renderizar();
-        document.body.classList.add('modal-abierto');
-        document.addEventListener('keydown', manejarTeclado);
+    function prepararRanking() {
+        recargarHistorial();
         window.addEventListener('resize', actualizarFocoTabla);
-        botonCerrar.focus();
     }
 
     function pedirConfirmacion() {
@@ -187,7 +141,7 @@ var RankingBanderas = (function crearRanking() {
         confirmacion.hidden = true;
         estado.textContent = eliminado ? 'El historial fue eliminado.' :
             'No se pudo borrar el historial del navegador. Las partidas siguen en el ranking.';
-        renderizar();
+        recargarHistorial();
         botonCerrar.focus();
     }
 
@@ -202,14 +156,19 @@ var RankingBanderas = (function crearRanking() {
         }
 
         if (!modal.hidden) {
-            renderizar();
+            recargarHistorial();
             estado.textContent = aviso;
         }
         return aviso;
     }
 
-    botonAbrir.addEventListener('click', abrir);
-    botonCerrar.addEventListener('click', cerrar);
+    DialogosBanderas.registrar(modal, dialogo, botonAbrir, botonCerrar, {
+        alAbrir: prepararRanking,
+        alCerrar: limpiarRanking,
+        antesDeTab: actualizarFocoTabla
+    });
+    contenedorTabla.addEventListener('keydown', desplazarTabla);
+    filtro.addEventListener('change', renderizar);
     ordenar.addEventListener('change', renderizar);
     botonBorrar.addEventListener('click', pedirConfirmacion);
     botonCancelar.addEventListener('click', cancelarBorrado);

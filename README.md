@@ -20,6 +20,8 @@ Proyecto final de Desarrollo y Arquitecturas Web. El juego propone encontrar par
 - Desglose comprensible del puntaje durante la partida y en el resultado final.
 - Ranking persistente en LocalStorage con nombre, puntaje, nivel, intentos, errores, fecha, hora y duración.
 - Ordenamiento del ranking por puntaje, fecha, duración o nivel, y borrado mediante confirmación dentro de la interfaz.
+- Filtro del ranking por nivel clásico o modo progresivo, combinable con cualquiera de los cuatro órdenes.
+- Ayuda **Cómo jugar** dentro del juego, con las reglas y la fórmula de puntaje.
 - Recuperación segura ante un historial vacío o datos inválidos en LocalStorage.
 - Tema claro u oscuro y preferencia de sonidos guardados en LocalStorage.
 - Sonidos para selección, acierto, error y victoria, con control visible para desactivarlos.
@@ -70,6 +72,8 @@ En el modo progresivo, el puntaje general es la suma de los puntajes finales de 
 
 Cada partida clásica terminada se guarda en LocalStorage. En el modo progresivo se guarda el resultado consolidado después de completar los tres niveles. El modal **Ranking** permite ordenar el historial y borrarlo. La confirmación de borrado se presenta dentro de la interfaz; no se utilizan diálogos nativos del navegador.
 
+El filtro **Nivel o modo** permite mostrar todo el historial, un nivel clásico específico o las partidas progresivas. Se aplica junto con el orden elegido y solo cambia la vista. El borrado confirmado elimina todo el historial, aun con un filtro activo.
+
 Los registros dañados, incompletos o con valores fuera de los límites se descartan de forma segura. El historial conserva como máximo las 100 entradas más recientes.
 
 Si el navegador rechaza la escritura, los resultados quedan en memoria hasta que cierres o recargues la página. Si rechaza el borrado, el ranking conserva el historial y muestra un aviso.
@@ -93,3 +97,19 @@ La página de contacto valida nombre, correo y mensaje. El destinatario configur
 ## Tecnologías y restricciones
 
 HTML5 semántico, CSS3 con Flexbox y JavaScript ES5 en modo estricto. La lógica no utiliza frameworks, librerías, módulos ES6, eventos inline, CSS Grid, Float ni diálogos `alert`, `prompt` o `confirm`.
+
+## Organización de JavaScript
+
+- `inicio.js` valida el formulario y coordina los niveles. `mazo.js` crea y mezcla las parejas. `partida.js` controla las selecciones, el reloj lógico y la fórmula. `tablero.js` presenta ese estado, gestiona los temporizadores y registra los resultados.
+- `almacenamiento.js` guarda el historial y las preferencias. `ranking.js` consulta, filtra y ordena el historial. `dialogos.js` comparte el control de foco y cierre entre el ranking y `ayuda.js`.
+- `preferencias.js` aplica el tema, `sonidos.js` sintetiza los efectos y `contacto.js` valida el formulario de contacto y prepara el enlace de correo.
+
+## Pruebas automáticas
+
+Con Node.js 18 o posterior, ejecutá desde la raíz del repositorio:
+
+```sh
+node --test pruebas/memotest.test.js
+```
+
+La suite usa módulos incluidos en Node.js. Simula el DOM, el reloj y LocalStorage para probar el juego y los modales. La apariencia, el foco nativo y el audio real se comprueban en un navegador.
