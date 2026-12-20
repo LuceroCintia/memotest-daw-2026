@@ -5,6 +5,7 @@ var RankingBanderas = (function crearRanking() {
     var modal = document.getElementById('modal-ranking');
     var dialogo = document.getElementById('dialogo-ranking');
     var botonCerrar = document.getElementById('cerrar-ranking');
+    var filtro = document.getElementById('filtro-ranking');
     var ordenar = document.getElementById('orden-ranking');
     var contenedorTabla = document.getElementById('tabla-ranking');
     var cuerpo = document.getElementById('cuerpo-ranking');
@@ -15,6 +16,7 @@ var RankingBanderas = (function crearRanking() {
     var botonCancelar = document.getElementById('cancelar-borrar');
     var estado = document.getElementById('estado-ranking');
     var focoAnterior = null;
+    var historial = [];
 
     function formatearDuracion(segundos) {
         var minutos = Math.floor(segundos / 60);
@@ -67,7 +69,10 @@ var RankingBanderas = (function crearRanking() {
     }
 
     function renderizar() {
-        var registros = ordenarRegistros(AlmacenamientoBanderas.obtenerHistorial());
+        var seleccion = filtro.value;
+        var registros = ordenarRegistros(historial.filter(function coincideFiltro(registro) {
+            return seleccion === '' || registro.nivel === seleccion;
+        }));
         var fragmento = document.createDocumentFragment();
         var indice;
         var fila;
@@ -75,7 +80,9 @@ var RankingBanderas = (function crearRanking() {
 
         cuerpo.textContent = '';
         vacio.hidden = registros.length > 0;
-        botonBorrar.disabled = registros.length === 0;
+        vacio.textContent = historial.length ? 'No hay partidas para el nivel o modo seleccionado.' :
+            'Todavía no hay partidas guardadas.';
+        botonBorrar.disabled = historial.length === 0;
 
         for (indice = 0; indice < registros.length; indice += 1) {
             registro = registros[indice];
@@ -93,6 +100,11 @@ var RankingBanderas = (function crearRanking() {
         cuerpo.appendChild(fragmento);
         contenedorTabla.hidden = registros.length === 0;
         actualizarFocoTabla();
+    }
+
+    function recargarHistorial() {
+        historial = AlmacenamientoBanderas.obtenerHistorial();
+        renderizar();
     }
 
     function obtenerControles() {
@@ -164,7 +176,7 @@ var RankingBanderas = (function crearRanking() {
         confirmacion.hidden = true;
         estado.textContent = '';
         modal.hidden = false;
-        renderizar();
+        recargarHistorial();
         document.body.classList.add('modal-abierto');
         document.addEventListener('keydown', manejarTeclado);
         window.addEventListener('resize', actualizarFocoTabla);
@@ -187,7 +199,7 @@ var RankingBanderas = (function crearRanking() {
         confirmacion.hidden = true;
         estado.textContent = eliminado ? 'El historial fue eliminado.' :
             'No se pudo borrar el historial del navegador. Las partidas siguen en el ranking.';
-        renderizar();
+        recargarHistorial();
         botonCerrar.focus();
     }
 
@@ -202,7 +214,7 @@ var RankingBanderas = (function crearRanking() {
         }
 
         if (!modal.hidden) {
-            renderizar();
+            recargarHistorial();
             estado.textContent = aviso;
         }
         return aviso;
@@ -210,6 +222,7 @@ var RankingBanderas = (function crearRanking() {
 
     botonAbrir.addEventListener('click', abrir);
     botonCerrar.addEventListener('click', cerrar);
+    filtro.addEventListener('change', renderizar);
     ordenar.addEventListener('change', renderizar);
     botonBorrar.addEventListener('click', pedirConfirmacion);
     botonCancelar.addEventListener('click', cancelarBorrado);

@@ -131,6 +131,14 @@
                 <button id="cerrar-ranking" class="boton-icono" type="button" aria-label="Cerrar ranking">×</button>
             </header>
             <div class="herramientas-ranking">
+                <label for="filtro-ranking">Nivel o modo</label>
+                <select id="filtro-ranking">
+                    <option value="">Todos</option>
+                    <option value="Fácil">Fácil</option>
+                    <option value="Medio">Medio</option>
+                    <option value="Difícil">Difícil</option>
+                    <option value="Progresivo">Progresivo</option>
+                </select>
                 <label for="orden-ranking">Ordenar por</label>
                 <select id="orden-ranking">
                     <option value="puntaje">Puntaje</option>
@@ -158,7 +166,7 @@
                 </table>
             </div>
             <div class="acciones-modal">
-                <button id="borrar-historial" class="boton-peligro" type="button">Borrar historial</button>
+                <button id="borrar-historial" class="boton-peligro" type="button">Borrar todo el historial</button>
             </div>
             <div id="confirmar-borrado" class="confirmacion" role="group" aria-labelledby="texto-confirmacion" hidden>
                 <p id="texto-confirmacion">¿Querés borrar todas las partidas guardadas? Esta acción no se puede deshacer.</p>
