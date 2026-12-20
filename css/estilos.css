@@ -581,12 +581,6 @@ h3 {
     font-weight: 700;
 }
 
-.puntaje-detalle {
-    margin: -0.35rem 0 0.85rem;
-    color: var(--texto-secundario);
-    font-size: 0.85rem;
-}
-
 .resultado {
     position: relative;
     overflow: hidden;

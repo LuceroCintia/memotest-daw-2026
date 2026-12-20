@@ -14,7 +14,6 @@ var TableroBanderas = (function prepararTablero() {
     var racha = document.getElementById('racha');
     var tiempo = document.getElementById('tiempo');
     var estadoTurno = document.getElementById('estado-turno');
-    var detallePuntaje = document.getElementById('puntaje-detalle');
     var tituloPartida = document.getElementById('titulo-partida');
     var botonReiniciar = document.getElementById('reiniciar-partida');
     var botonJugarOtraVez = document.getElementById('jugar-otra-vez');
@@ -71,20 +70,11 @@ var TableroBanderas = (function prepararTablero() {
     function actualizarTiempoYPuntaje() {
         var segundos = PartidaBanderas.obtenerSegundos(partida, Date.now());
         var desglose = PartidaBanderas.obtenerDesglose(partida, segundos);
-        var previo = puntajeAcumulado();
-        var total = previo + desglose.total;
+        var total = puntajeAcumulado() + desglose.total;
 
         tiempo.textContent = formatearTiempo(segundos);
         puntaje.textContent = desglose.total;
         acumuladoVisible.textContent = total;
-        detallePuntaje.textContent = 'Parejas ' + desglose.base + ' + rachas ' + desglose.bonusRacha +
-            ' + finalización ' + desglose.bonusFinal + ' + rapidez ' + desglose.bonusRapidez +
-            ' + eficiencia ' + desglose.bonusEficiencia + ' − errores ' + desglose.penalizacionErrores +
-            ' − tiempo ' + desglose.penalizacionTiempo + ' (máx. 3600) = ' + desglose.subtotal +
-            '. Ajuste por límite (0 a 99999): ' + formatearAjuste(desglose.ajusteLimite) +
-            '. Puntaje del nivel: ' + desglose.total + '.' +
-            (configuracion.modo === 'progresivo' ?
-                ' Niveles anteriores ' + previo + ' + nivel actual ' + desglose.total + ' = ' + total + '.' : '');
         return { segundos: segundos, desglose: desglose, total: total };
     }
 
@@ -336,7 +326,6 @@ var TableroBanderas = (function prepararTablero() {
         resultadoFinal.hidden = true;
         resumenProgresivo.hidden = true;
         nivelesCompletados.textContent = '';
-        detallePuntaje.textContent = '';
         for (indice = 0; indice < campos.length; indice += 1) {
             resumen[campos[indice]].textContent = '';
         }
